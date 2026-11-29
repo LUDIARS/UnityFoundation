@@ -21,7 +21,6 @@ public class GoogleDriveAssetImporter : EditorWindow
     private const string WINDOW_TITLE = "Asset Importer";
     internal const string CATALOG_CACHE_FILE = "asset_catalog_cache.json";
     private const string DOWNLOAD_FOLDER = "Downloads/ExternalAssets";
-    private const string SETTINGS_PATH = "musa/melpomene/settings.json";
     private const int REQUEST_TIMEOUT = 60;
     private const int DOWNLOAD_TIMEOUT = 0; // NOTE: 大容量ファイルのため無制限
     private const int MAX_AUTH_RETRY = 1; // NOTE: 401リトライの最大回数
@@ -581,22 +580,31 @@ public class GoogleDriveAssetImporter : EditorWindow
             return false;
         }
 
-        // NOTE: settings.jsonからclient_id/client_secretを取得
-        var settingsPath = Path.Combine(Application.dataPath, "..", SETTINGS_PATH);
-        if (!File.Exists(settingsPath))
-        {
-            Debug.LogError("[AssetImporter] settings.jsonが見つかりません");
-            return false;
-        }
-
         try
         {
-            var json = File.ReadAllText(settingsPath);
-            var settings = JsonUtility.FromJson<SettingsJson>(json);
+            // NOTE: client_id/client_secret は gitignore 対象の google_token.json を優先し、
+            //       無ければ従来どおり settings.json (追跡対象) から読む
+            var clientId = _tokenData.client_id;
+            var clientSecret = _tokenData.client_secret;
+            if (string.IsNullOrEmpty(clientId) || string.IsNullOrEmpty(clientSecret))
+            {
+                var settingsPath = MusaLocalPaths.MelpomeneSettingsPath;
+                if (File.Exists(settingsPath))
+                {
+                    var settings = JsonUtility.FromJson<SettingsJson>(File.ReadAllText(settingsPath));
+                    if (string.IsNullOrEmpty(clientId)) clientId = settings?.googleClientId;
+                    if (string.IsNullOrEmpty(clientSecret)) clientSecret = settings?.googleClientSecret;
+                }
+            }
+            if (string.IsNullOrEmpty(clientId) || string.IsNullOrEmpty(clientSecret))
+            {
+                Debug.LogError("[AssetImporter] client_id / client_secret が未設定です (musa/melpomene/google_token.json)");
+                return false;
+            }
 
             var form = new WWWForm();
-            form.AddField("client_id", settings.googleClientId ?? "");
-            form.AddField("client_secret", settings.googleClientSecret ?? "");
+            form.AddField("client_id", clientId);
+            form.AddField("client_secret", clientSecret);
             form.AddField("refresh_token", _tokenData.refresh_token);
             form.AddField("grant_type", "refresh_token");
 
@@ -956,7 +964,7 @@ public class GoogleDriveAssetImporter : EditorWindow
 
         try
         {
-            var settingsPath = Path.Combine(Application.dataPath, "..", SETTINGS_PATH);
+            var settingsPath = MusaLocalPaths.MelpomeneSettingsPath;
             if (File.Exists(settingsPath))
             {
                 var json = File.ReadAllText(settingsPath);
@@ -984,7 +992,7 @@ public class GoogleDriveAssetImporter : EditorWindow
             }
 
             // NOTE: トークンファイル読み込み
-            var tokenPath = Path.Combine(Application.dataPath, "..", "musa/melpomene/google_token.json");
+            var tokenPath = MusaLocalPaths.GoogleTokenPath;
             if (File.Exists(tokenPath))
             {
                 var tokenJson = File.ReadAllText(tokenPath);
@@ -1010,6 +1018,8 @@ public class GoogleDriveAssetImporter : EditorWindow
     [Serializable]
     private class TokenData
     {
+        public string client_id;
+        public string client_secret;
         public string access_token;
         public string refresh_token;
     }

@@ -20,8 +20,6 @@ public class GoogleDriveAssetUploader : EditorWindow
 
     private const string WINDOW_TITLE = "Asset Uploader";
     private const string CATALOG_CACHE_FILE = "asset_catalog_cache.json";
-    private const string SETTINGS_RELATIVE_PATH = "musa/melpomene/settings.json";
-    private const string TOKEN_FILE_NAME = "google_drive_token.json";
     private const int REQUEST_TIMEOUT = 60;
     private const int UPLOAD_TIMEOUT = 0; // NOTE: 大容量ファイルのため無制限
     private const int MAX_AUTH_RETRY = 1;
@@ -621,7 +619,10 @@ public class GoogleDriveAssetUploader : EditorWindow
     /// </summary>
     private async UniTask<bool> GetAccessTokenViaRefreshAsync()
     {
-        var tokenPath = Path.Combine(Application.dataPath, "..", TOKEN_FILE_NAME);
+        // NOTE: Importer と共通の musa/melpomene/google_token.json を優先し、旧 unity/google_drive_token.json も読む
+        var tokenPath = File.Exists(MusaLocalPaths.GoogleTokenPath)
+            ? MusaLocalPaths.GoogleTokenPath
+            : MusaLocalPaths.LegacyUploaderTokenPath;
 
         string clientId = Environment.GetEnvironmentVariable("GOOGLE_CLIENT_ID");
         string clientSecret = Environment.GetEnvironmentVariable("GOOGLE_CLIENT_SECRET");
@@ -1036,7 +1037,7 @@ public class GoogleDriveAssetUploader : EditorWindow
     /// </summary>
     private static UploaderSettings LoadSettings()
     {
-        var settingsPath = Path.Combine(Application.dataPath, "..", SETTINGS_RELATIVE_PATH);
+        var settingsPath = MusaLocalPaths.MelpomeneSettingsPath;
 
         if (!File.Exists(settingsPath))
         {
@@ -1062,7 +1063,7 @@ public class GoogleDriveAssetUploader : EditorWindow
     /// </summary>
     private static void SaveSettings(UploaderSettings settings)
     {
-        var settingsPath = Path.Combine(Application.dataPath, "..", SETTINGS_RELATIVE_PATH);
+        var settingsPath = MusaLocalPaths.MelpomeneSettingsPath;
 
         try
         {

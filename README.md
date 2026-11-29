@@ -17,6 +17,11 @@ Foundationは、Unityゲーム開発における共通機能を再利用可能�
 - **ゲーム内バグ報告 (Melpomene Runtime)** - ビルド後ゲームでも動作するバグ報告→GitHub Issue 作成 ([詳細](spec/code/Debug/MelpomeneRuntime.md))
 - **GLab-UnityHub 連携** - Unity から WebSocket で GLab-UnityHub に繋ぎ、Discord・Breviarium・Notion・スプリント・カリオペ・仕様を Unity 上で扱う ([セットアップ](spec/code/Network/GLabHub.md))
 
+### 個人で使うときの設定手順
+
+- [Google Drive 連携 (個人の Gmail で共有を受ける)](spec/doc/google-drive-setup.md)
+- [Foundation Remote を自分の PC で動かす](spec/doc/foundation-remote-personal-setup.md)
+
 ## 必要環境
 
 | 要件 | バージョン |

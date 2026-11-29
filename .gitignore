@@ -8,3 +8,6 @@ unity/Assets/Feature/Melpomene/Editor/MelpomeneConfig.asset
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Legacy Google Drive token location (GoogleDriveAssetUploader)
+unity/google_drive_token.json

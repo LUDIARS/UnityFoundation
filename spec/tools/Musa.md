@@ -74,27 +74,25 @@ Lambda認証の流れ:
 2. Lambdaが OAuth access_token を返却
 3. そのトークンでGoogle Drive APIを呼び出す
 
-#### 3b. refresh_token方式（フォールバック）
+#### 3b. refresh_token方式（個人の Gmail で共有を受ける場合）
 
-Lambda認証が使えない場合、以下のファイルを手動作成する:
+Lambda認証が使えない場合、または個人の Gmail で共有されたフォルダを使う場合は、エンドユーザー向けの手順書
+[Google Drive 連携の設定手順](../doc/google-drive-setup.md) に従う。
 
-`musa/melpomene/settings.json`:
+認証情報はリポジトリ直下の `musa/melpomene/google_token.json` (gitignore 対象) にまとめて置く:
 ```json
 {
-  "googleClientId": "your-client-id.apps.googleusercontent.com",
-  "googleClientSecret": "your-client-secret"
+  "client_id": "your-client-id.apps.googleusercontent.com",
+  "client_secret": "your-client-secret",
+  "refresh_token": "your-refresh-token",
+  "access_token": ""
 }
 ```
 
-`musa/melpomene/google_token.json`:
-```json
-{
-  "access_token": "",
-  "refresh_token": "your-refresh-token"
-}
-```
+- Asset Importer / Asset Uploader の両方がこのファイルを読む (`MusaLocalPaths.GoogleTokenPath`)。
+- `musa/melpomene/settings.json` の `googleClientId` / `googleClientSecret` は後方互換で読むが、このファイルは**リポジトリに記録される**ため秘密を書かない。
 
-> **SECURITY**: 上記ファイル（`settings.json`, `google_token.json`）は機密情報を含むため、必ず `.gitignore` に追加し、誤ってコミットしないこと。漏洩時は即時ローテーションすること。
+> **SECURITY**: `google_token.json` は機密情報を含む。コミットしないこと (`git check-ignore -v musa/melpomene/google_token.json` で ignore を確認)。漏洩時は即時ローテーションすること。
 
 ### 4. AssetManager（S3ベース）セットアップ
 
