@@ -100,20 +100,33 @@ GitHub トークンはパスワードと同じ扱いです。スクリプトや�
 ### ほかの人に見てもらうとき
 
 - **ゲームを遊んでもらうだけなら、Foundation Remote は共有しないでください。** ビルドしたゲームを渡してください。
+  ゲームのサーバを友だちと共有したい場合は、Tailscale 公式の手順
+  [Share a private game server with friends](https://tailscale.com/docs/use-cases/personal-or-at-home-use/share-private-game-server) が参考になります。
 - 一緒に画面を見ながら確かめたい場合だけ、Tailscale の **「端末の共有 (Share)」** で自分の PC を 1 台だけ共有します。
+  管理画面の「Machines」で PC を選び、共有 (Share) からメールまたはリンクで招待します
+  (公式の手順ページ: [Share your machines with other users](https://tailscale.com/docs/features/sharing))。
   相手は自分のアカウント (Gmail など) で Tailscale に入り、招待を受けるだけです。相手には共有した PC しか見えません。
+  使われなかった招待リンクは 30 日で無効になります。
 - 共有するときは、Tailscale 管理画面のアクセス制御 (Access controls) で、相手が使える番号を Foundation Remote の番号だけに
-  絞ってください。設定例 (実際の書式は管理画面のエディタで確認してください):
+  絞ってください。公式の例 ([Share your machines with other users](https://tailscale.com/docs/features/sharing)) に合わせた設定例です
+  (番号は手順 2 で決めたもの。実際の書式は管理画面のエディタで確認してください):
 
   ```jsonc
   {
-    "hosts": { "remote-pc": "100.x.x.x" },
-    "acls": [
-      { "action": "accept", "src": ["autogroup:member"], "dst": ["*:*"] },
-      { "action": "accept", "src": ["autogroup:shared"], "dst": ["remote-pc:8797"] }
+    "grants": [
+      // 管理者 (自分) は全部使える
+      { "src": ["autogroup:admin"],  "dst": ["*"], "ip": ["*"] },
+      // 共有した相手は、共有した PC の Foundation Remote の番号だけ
+      { "src": ["autogroup:shared"], "dst": ["*"], "ip": ["tcp:8797"] }
     ]
   }
   ```
+
+  - `autogroup:shared` は「共有の招待を受けた人の端末」をまとめて指す名前です ([公式の説明](https://tailscale.com/docs/reference/targets-and-selectors))。
+    共有した相手は、共有された PC にしか届かないので、`dst` は `*` で構いません。
+  - **`autogroup:member` (自分の Tailscale のメンバー全員) に「全部使える」を許可しないでください。**
+    共有した PC については、その許可が共有相手にも効き、PC のほかのサービスまで届いてしまいます。
+    はじめから入っている「全員が全部使える」設定も、上の例に置き換えてください。
 
 - Tailscale の **Funnel** (インターネットへの公開) は使わないでください。合言葉の無い操作口が誰からでも届くようになります。
 

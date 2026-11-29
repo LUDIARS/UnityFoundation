@@ -32,18 +32,23 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
 
 ## 手順 3. ログイン画面 (OAuth 同意画面) を用意する
 
-1. 左メニュー「API とサービス」→「OAuth 同意画面」(画面によっては「Google Auth Platform」) を開きます。
-2. ユーザーの種類は **「外部」** を選びます。
-3. アプリ名 (例: `My Unity Drive`)・サポート用メール (自分の Gmail) を入れて保存します。
-4. 「テストユーザー」(または「対象」) に**自分の Gmail** を追加します。
-5. **公開ステータスを「本番環境」にします** (「アプリを公開」)。
+> 公式の手順ページ (画面の見本はこちら): [Setting up OAuth 2.0 (Google ヘルプ)](https://support.google.com/googleapi/answer/6158849?hl=en) / [Setup (Google for Developers)](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
+
+1. 左メニューの **「Google Auth Platform」** を開きます。
+   (古い画面では「API とサービス」→「OAuth 同意画面」という名前です)
+2. **「ブランディング」**: アプリ名 (例: `My Unity Drive`)・サポート用メール (自分の Gmail) を入れて保存します。
+3. **「対象」(Audience)**: ユーザーの種類は **「外部」** を選び、「テストユーザー」に**自分の Gmail** を追加します。
+4. 同じ「対象」の画面で、**公開ステータスを「本番環境」にします** (「アプリを公開」)。
    - 「テスト」のままだと、受け取った鍵が **7 日で使えなくなります**。
    - 自分だけで使う分には Google の審査は不要です。ログイン時に「Google はこのアプリを確認していません」と出ますが、
      自分で作ったアプリなので「詳細」→「(アプリ名) に移動」で進めて構いません。
 
 ## 手順 4. 接続用の ID と秘密の値 (OAuth クライアント) を作る
 
-1. 左メニュー「API とサービス」→「認証情報」→「認証情報を作成」→「OAuth クライアント ID」。
+> 公式の手順ページ (画面の見本はこちら): [Setup (Google for Developers)](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
+
+1. 「Google Auth Platform」→ **「クライアント」** →「クライアントを作成」。
+   (古い画面では「API とサービス」→「認証情報」→「認証情報を作成」→「OAuth クライアント ID」)
 2. アプリケーションの種類は **「ウェブ アプリケーション」** を選びます。
 3. 「承認済みのリダイレクト URI」に次を追加します (手順 5 で使います)。
 
@@ -57,10 +62,14 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
 
 Google 公式のブラウザ道具 **OAuth 2.0 Playground** を使います。
 
+> 公式の手順ページ (画面の見本はこちら): [OAuth Playground の使い方 (Google Ads API のガイド。Drive でも操作は同じ)](https://developers.google.com/google-ads/api/docs/oauth/playground)
+
 1. <https://developers.google.com/oauthplayground> を開きます。
 2. 右上の歯車 (⚙) を押し、**「Use your own OAuth credentials」にチェック**を入れ、
    手順 4 のクライアント ID とクライアント シークレットを入れます。
    - これを入れないと、Playground の鍵は 24 時間で取り消されます。
+   - 同じ設定画面で **「Access type」が「Offline」** になっていることを確かめます。
+     Offline でないと、長く使える鍵 (refresh token) がもらえません。
 3. 左の「Step 1」の入力欄に、使い方に合わせて次のどちらかを入れ、「Authorize APIs」を押します。
 
    | 使い方 | 入れる値 |
@@ -73,6 +82,8 @@ Google 公式のブラウザ道具 **OAuth 2.0 Playground** を使います。
 4. **共有を受ける Gmail** でログインし、許可します。
 5. 「Step 2」で「Exchange authorization code for tokens」を押します。
 6. 表示された **Refresh token** を控えます。
+7. (任意) 鍵を受け取ったら、手順 4 の「承認済みのリダイレクト URI」から Playground の URL を消して構いません。
+   受け取った鍵はそのまま使えます。
 
 ## 手順 6. フォルダを自分の Gmail に共有してもらう
 
@@ -140,6 +151,14 @@ Google 公式のブラウザ道具 **OAuth 2.0 Playground** を使います。
 1. Google Cloud の「認証情報」で、該当するクライアントのシークレットをリセットします (または削除します)。
 2. <https://myaccount.google.com/permissions> で、作ったアプリのアクセスを削除します。
 3. 手順 4〜5 をやり直し、`google_token.json` を書き換えます。
+
+## 公式の手順ページ
+
+Google の画面は時期によって名前や配置が変わります。この手順書と画面が違うときは、次の公式ページで最新の画面を確認してください。
+
+- [Setting up OAuth 2.0 - API Console Help](https://support.google.com/googleapi/answer/6158849?hl=en)
+- [Setup | Web guides | Google for Developers](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
+- [OAuth Playground | Google Ads API](https://developers.google.com/google-ads/api/docs/oauth/playground)
 
 ## 補足 (開発者向け)
 
