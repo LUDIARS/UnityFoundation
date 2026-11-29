@@ -6,7 +6,7 @@ Discord・Breviarium・Notion タスクボード・スプリント (テルプシ
 - 関連タスク: Actio `actio:ffe5e656-52af-41fd-bf48-cb4329d2f539`
 - 契約の正本: `E:/Document/Ars/.claude/work-records/2026-11-26-glab-unity-hub-contract.md` (GLab-UnityHub 契約 v1、§3・§4 の Unity 側)
 - サーバ (Hub) 側は Concordia リポで実装する。メッセージ形式・メソッド名・close code はこの文書と Hub で共通。
-- 対象 Unity: 6000.0.59f2 (`unity/ProjectSettings/ProjectVersion.txt`)
+- 対象 Unity: 6000.6.11f1 (`unity/ProjectSettings/ProjectVersion.txt`)
 
 ## セットアップ手順
 
@@ -50,7 +50,7 @@ set GLAB_UNITY_HUB_PORT=<catalog のポート>
 rem 公開 Hub なら代わりに: set GLAB_UNITY_HUB_URL=wss://<host>/v1/glab-unity/ws
 set GLAB_UNITY_HUB_TOKEN=<トークン>
 rem 任意: set GLAB_UNITY_HUB_AUTH_MODE=frame
-"D:\Unity\Hub\6000.0.59f2\Editor\Unity.exe" -batchmode -nographics -projectPath unity -logFile - ^
+"D:\Unity\Hub\6000.6.11f1\Editor\Unity.exe" -batchmode -nographics -projectPath unity -logFile - ^
   -executeMethod Foundation.GLabHubEditor.GLabHubConnectivityCheck.Run
 ```
 

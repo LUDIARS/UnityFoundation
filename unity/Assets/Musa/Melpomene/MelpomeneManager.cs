@@ -93,7 +93,7 @@ namespace Melpomene
             SceneView.duringSceneGui += OnSceneGUI;
 
             // Hierarchyウィンドウ上のイベントをフック
-            EditorApplication.hierarchyWindowItemOnGUI += OnHierarchyWindowItemGUI;
+            EditorApplication.hierarchyWindowItemByEntityIdOnGUI += OnHierarchyWindowItemGUI;
 
             isInitialized = true;
             Debug.Log("[Melpomene] Initialized");
@@ -336,7 +336,7 @@ namespace Melpomene
         /// Hierarchyウィンドウ上のGUIイベント処理
         /// NOTE: Alt+クリックでチケット入力UIを表示
         /// </summary>
-        private void OnHierarchyWindowItemGUI(int instanceID, Rect selectionRect)
+        private void OnHierarchyWindowItemGUI(EntityId entityId, Rect selectionRect)
         {
             // Alt+Clickショートカットが無効の場合は処理しない
             if (config == null || !config.enableAltClickShortcut)
@@ -347,10 +347,8 @@ namespace Melpomene
             // Alt + Ctrl + 左クリック かつ アイテム上でのクリック
             if (e.type == EventType.MouseDown && e.button == 0 && e.alt && e.control && selectionRect.Contains(e.mousePosition))
             {
-                // InstanceIDからGameObjectを取得
-#pragma warning disable CS0618
-                var targetObject = EditorUtility.InstanceIDToObject(instanceID) as GameObject;
-#pragma warning restore CS0618
+                // EntityIdからGameObjectを取得
+                var targetObject = EditorUtility.EntityIdToObject(entityId) as GameObject;
 
                 if (targetObject != null)
                 {

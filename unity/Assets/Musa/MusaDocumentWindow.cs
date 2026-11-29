@@ -28,7 +28,7 @@ public class MusaDocumentWindow : EditorWindow
     private string[] tabNames = new string[0];
 
     // NOTE: 前回のGameObject識別用（不要な再スキャン防止）
-    private int lastGameObjectInstanceId;
+    private EntityId lastGameObjectEntityId;
 
     // =====================================================================
     // 手動選択（インスペクタ連動OFF / Specリンククリック時）
@@ -100,8 +100,8 @@ public class MusaDocumentWindow : EditorWindow
     private void RefreshFromGameObject(GameObject go)
     {
         if (go == null) return;
-        if (go.GetInstanceID() == lastGameObjectInstanceId) return;
-        lastGameObjectInstanceId = go.GetInstanceID();
+        if (go.GetEntityId() == lastGameObjectEntityId) return;
+        lastGameObjectEntityId = go.GetEntityId();
 
         docTabs.Clear();
         var components = go.GetComponents<Component>();
@@ -157,7 +157,7 @@ public class MusaDocumentWindow : EditorWindow
         // NOTE: タブモードを解除
         docTabs.Clear();
         tabNames = new string[0];
-        lastGameObjectInstanceId = 0;
+        lastGameObjectEntityId = default;
 
         currentScriptName = scriptName;
         currentDocPath = MusaDocumentBrowser.FindDocForScript(scriptName);
@@ -213,7 +213,7 @@ public class MusaDocumentWindow : EditorWindow
             if (autoUpdateFromInspector)
             {
                 // NOTE: ON にした瞬間に現在の選択を反映
-                lastGameObjectInstanceId = 0;
+                lastGameObjectEntityId = default;
                 OnSelectionChanged();
             }
         }

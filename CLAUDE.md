@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-Unity製ゲーム開発フレームワーク（C# / Unity 2022.3.48f1 LTS）。シーン管理、オーディオ、UI、データ管理、ネットワーク機能を提供するモジュラー設計。
+Unity製ゲーム開発フレームワーク（C# / Unity 6000.6.11f1）。シーン管理、オーディオ、UI、データ管理、ネットワーク機能を提供するモジュラー設計。
 
 ## ビルド・開発環境
 
 **セットアップ:**
-1. Unity 2022.3.48f1 LTSでプロジェクトを開く
+1. Unity 6000.6.11f1 でプロジェクトを開く
 2. `unity/Setup/Download.bat`を実行してCRIオーディオプラグインを取得
 3. 依存パッケージはPackage Managerで自動読み込み
 

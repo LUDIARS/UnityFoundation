@@ -21,7 +21,7 @@ Foundationは、Unityゲーム開発における共通機能を再利用可能�
 
 | 要件 | バージョン |
 |------|------------|
-| Unity | 6000.0.59f2 (`unity/ProjectSettings/ProjectVersion.txt`) |
+| Unity | 6000.6.11f1 (`unity/ProjectSettings/ProjectVersion.txt`) |
 | IDE | Visual Studio 2022 (Managed Game Development workload) |
 | OS | Windows 10/11 |
 
