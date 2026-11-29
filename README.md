@@ -15,12 +15,13 @@ Foundationは、Unityゲーム開発における共通機能を再利用可能�
 - **UIシステム** - 統合UI管理とビューコンポーネント
 - **永続化** - AES暗号化対応のローカルデータ保存
 - **ゲーム内バグ報告 (Melpomene Runtime)** - ビルド後ゲームでも動作するバグ報告→GitHub Issue 作成 ([詳細](spec/code/Debug/MelpomeneRuntime.md))
+- **GLab-UnityHub 連携** - Unity から WebSocket で GLab-UnityHub に繋ぎ、Discord・Breviarium・Notion・スプリント・カリオペ・仕様を Unity 上で扱う ([セットアップ](spec/code/Network/GLabHub.md))
 
 ## 必要環境
 
 | 要件 | バージョン |
 |------|------------|
-| Unity | 2022.3.48f1 LTS |
+| Unity | 6000.0.59f2 (`unity/ProjectSettings/ProjectVersion.txt`) |
 | IDE | Visual Studio 2022 (Managed Game Development workload) |
 | OS | Windows 10/11 |
 
@@ -174,6 +175,16 @@ Mermaid 記法のテキストを Unity Editor 内で GraphView を使ってグ�
 - パン・ズーム・選択の標準 GraphView 操作
 
 **パッケージ:** `unity/Packages/com.mermaid-graphview/`
+
+### GLab Hub
+
+GLab チームの Unity 開発用ウィンドウ。GLab-UnityHub 経由で Discord・Breviarium・Notion タスクボード・
+スプリント (テルプシコラ)・カリオペ・Praeforma の仕様を Unity 上で扱います。
+
+**メニュー:** `Foundation > GLab Hub`
+
+**セットアップ:** Discord で `/glab-unity-token issue` → ウィンドウの「セットアップ」タブに貼り付け → 「接続テスト」。
+手順と仕様は [spec/code/Network/GLabHub.md](spec/code/Network/GLabHub.md)。トークンは EditorPrefs にだけ保存され、リポジトリには書かれません。
 
 ## 追加機能
 

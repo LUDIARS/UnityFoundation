@@ -37,6 +37,12 @@ namespace Foundation.Melpomene
         public string screenInfo;
         public string timestamp;
 
+        /// <summary>実行中ログ(リングバッファ)を添付するか。GLabHub 送信先のみ有効。</summary>
+        public bool includeRuntimeLog;
+
+        /// <summary>Editor.log / Player.log の末尾を添付するか。GLabHub 送信先のみ有効。</summary>
+        public bool includeLogFileTail;
+
         /// <summary>GitHub Issue タイトルを生成する。</summary>
         public string GenerateIssueTitle()
         {

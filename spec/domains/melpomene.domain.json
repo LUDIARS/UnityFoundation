@@ -1,0 +1,35 @@
+{
+  "presetRules": [],
+  "templateRules": [],
+  "name": "Melpomene",
+  "description": "ゲーム内・エディタのバグ報告。報告チケットの組み立て、送信先 (GitHubDirect / Relay / GLabHub) の選択、実行ログの収集と伏せ字、送信。",
+  "membership": [
+    {
+      "pathPattern": "(^|/)unity/Assets/Scripts/BaseSystem/Foundation/Melpomene/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Musa/Melpomene/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Tests/Editor/Melpomene"
+    },
+    {
+      "pathPattern": "(^|/)spec/code/Debug/Melpomene"
+    },
+    {
+      "pathPattern": "(^|/)musa/melpomene/"
+    }
+  ],
+  "cardTemplate": "Summarise the \"Melpomene\" domain: バグ報告とログ添付。",
+  "mechanics": [
+    "bug-report-form",
+    "submit-target",
+    "log-capture",
+    "log-redaction"
+  ],
+  "specRefs": [
+    "spec/code/Debug/MelpomeneRuntime.md",
+    "spec/code/Debug/MelpomeneDestination.md"
+  ],
+  "rationale": "報告の正本は送信先 (GitHub Issue / Hub)。Unity 側は鍵を持たずに送る。"
+}

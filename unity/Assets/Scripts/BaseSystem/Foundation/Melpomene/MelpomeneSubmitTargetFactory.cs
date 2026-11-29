@@ -12,6 +12,8 @@ namespace Foundation.Melpomene
             {
                 case MelpomeneSubmitMode.Relay:
                     return new MelpomeneRelayTarget(config);
+                case MelpomeneSubmitMode.GLabHub:
+                    return new MelpomeneGLabHubTarget(config);
                 case MelpomeneSubmitMode.GitHubDirect:
                 default:
                     return new MelpomeneGitHubTarget(config);

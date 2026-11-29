@@ -1,0 +1,40 @@
+{
+  "presetRules": [],
+  "templateRules": [],
+  "name": "Foundation Core",
+  "description": "Foundation 2.0 の土台 (シーン・データ・UI・入出力・ネットワーク基盤・イベント・配布パッケージと文書)。",
+  "membership": [
+    {
+      "pathPattern": "(^|/)unity/Assets/Scripts/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Tests/"
+    },
+    {
+      "pathPattern": "(^|/)dist/"
+    },
+    {
+      "pathPattern": "(^|/)tools/"
+    },
+    {
+      "pathPattern": "(^|/)README.md$"
+    },
+    {
+      "pathPattern": "(^|/)spec/"
+    }
+  ],
+  "cardTemplate": "Summarise the \"Foundation Core\" domain: Unity ゲーム開発の共通土台。",
+  "mechanics": [
+    "scene-loader",
+    "master-data",
+    "ui-manager",
+    "local-data",
+    "web-request",
+    "unitypackage-build"
+  ],
+  "specRefs": [
+    "README.md",
+    "CLAUDE.md"
+  ],
+  "rationale": "各チームのゲームが共有する基盤。より具体的なドメインに属さないものはここに入る。"
+}

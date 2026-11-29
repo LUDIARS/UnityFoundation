@@ -16,7 +16,8 @@ public class MusaWindow : EditorWindow
 {
     // NOTE: メインタブ
     private int mainTab;
-    private readonly string[] mainTabNames = { "Terpsichore", "Melpomene", "Global Settings" };
+    // NOTE: 旧 "Terpsichore" タブ。Terpsichore の名前はスプリント可視化 (Foundation/GLab Hub) に移したため改名
+    private readonly string[] mainTabNames = { "Command Server", "Melpomene", "Global Settings" };
 
     // NOTE: サブタブ
     private int terpsichoreSubTab;
@@ -280,7 +281,7 @@ public class MusaWindow : EditorWindow
     {
         if (mainTab == 0)
         {
-            // Terpsichore サブタブ
+            // Command Server サブタブ (旧 Terpsichore)
             for (int i = 0; i < terpsichoreSubTabNames.Length; i++)
             {
                 var style = i == terpsichoreSubTab ? sidebarActiveButtonStyle : sidebarButtonStyle;

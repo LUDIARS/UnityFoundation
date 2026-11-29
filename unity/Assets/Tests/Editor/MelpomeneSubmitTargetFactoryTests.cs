@@ -32,5 +32,16 @@ namespace Foundation.Tests.Editor
 
             Assert.That(target, Is.InstanceOf<MelpomeneRelayTarget>());
         }
+
+        [Test]
+        public void Create_GLabHub_ReturnsGLabHubTarget()
+        {
+            var config = NewConfig();
+            config.submitMode = MelpomeneSubmitMode.GLabHub;
+
+            var target = MelpomeneSubmitTargetFactory.Create(config);
+
+            Assert.That(target, Is.InstanceOf<MelpomeneGLabHubTarget>());
+        }
     }
 }

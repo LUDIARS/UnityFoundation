@@ -18,7 +18,7 @@ namespace Foundation.Melpomene
         public const string Version = "1.0.0-runtime";
 
         [Header("Submit Destination")]
-        [Tooltip("送信先モード。GitHubDirect=GitHub 直送(PAT 同梱)、Relay=任意のリレーサーバへ POST。")]
+        [Tooltip("送信先モード。GitHubDirect=GitHub 直送(PAT 同梱)、Relay=任意のリレーサーバへ POST、GLabHub=GLab-UnityHub へ POST(ログ添付)。")]
         public MelpomeneSubmitMode submitMode = MelpomeneSubmitMode.GitHubDirect;
 
         [Header("GitHub Repository")]
@@ -43,6 +43,21 @@ namespace Foundation.Melpomene
         [Tooltip("非空なら HTTP ヘッダ Authorization に載せる値(例: \"Bearer xxx\")。")]
         public string relayAuthHeader = "";
 
+        [Header("GLab-UnityHub")]
+        [Tooltip("GLab-UnityHub の URL(例: wss://<hub>/v1/glab-unity/ws、ホストだけでも可)。GLabHub モード時に必須。" +
+                 "トークンはここに置かない(EditorPrefs / 環境変数 GLAB_UNITY_HUB_TOKEN / ~/.glab-unity-hub/token)。")]
+        public string glabHubUrl = "";
+
+        [Header("Logs")]
+        [Tooltip("実行中ログをリングバッファ(既定 2000 行・上限 2 MiB)に溜め、報告に添付できるようにする。")]
+        public bool collectLogs = true;
+
+        [Tooltip("報告画面で「実行中ログを添付」を既定でオンにするか。")]
+        public bool attachRuntimeLogByDefault = true;
+
+        [Tooltip("報告画面で「Editor.log / Player.log の末尾を添付」を既定でオンにするか。")]
+        public bool attachLogFileTailByDefault = false;
+
         [Header("Capture")]
         [Tooltip("報告本文に画面解像度などの環境情報を含めるか")]
         public bool captureScreenInfo = true;
@@ -59,7 +74,7 @@ namespace Foundation.Melpomene
 
         /// <summary>
         /// 現在のモードで送信に必要な設定が揃っているか。
-        /// GitHubDirect=owner/repo/token、Relay=relayUrl。
+        /// GitHubDirect=owner/repo/token、Relay=relayUrl、GLabHub=glabHubUrl/owner/repo(トークンは送信時に解決)。
         /// </summary>
         public bool IsValid
         {
@@ -69,6 +84,10 @@ namespace Foundation.Melpomene
                 {
                     case MelpomeneSubmitMode.Relay:
                         return !string.IsNullOrEmpty(relayUrl);
+                    case MelpomeneSubmitMode.GLabHub:
+                        return !string.IsNullOrEmpty(glabHubUrl) &&
+                               !string.IsNullOrEmpty(repositoryOwner) &&
+                               !string.IsNullOrEmpty(repositoryName);
                     case MelpomeneSubmitMode.GitHubDirect:
                     default:
                         return !string.IsNullOrEmpty(repositoryOwner) &&
@@ -85,6 +104,10 @@ namespace Foundation.Melpomene
             {
                 case MelpomeneSubmitMode.Relay:
                     return string.IsNullOrEmpty(relayUrl) ? "Relay (未設定)" : $"Relay ({relayUrl})";
+                case MelpomeneSubmitMode.GLabHub:
+                    return string.IsNullOrEmpty(glabHubUrl)
+                        ? "GLab-UnityHub (未設定)"
+                        : $"GLab-UnityHub ({glabHubUrl}) → {repositoryOwner}/{repositoryName}";
                 case MelpomeneSubmitMode.GitHubDirect:
                 default:
                     return $"GitHub (direct): {repositoryOwner}/{repositoryName}";

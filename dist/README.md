@@ -1,6 +1,6 @@
 # UnityFoundation.unitypackage
 
-ゲーム内バグ報告(Melpomene ランタイム)+ レビューダイアログ + AWS イベントログを
+ゲーム内バグ報告(Melpomene ランタイム)+ レビューダイアログ + AWS イベントログ + GLab-UnityHub クライアントを
 **1 つの `.unitypackage`** にまとめたもの。Import 時に**トップフォルダ単位で選択インストール**できる。
 
 生成: リポジトリルートで `node tools/build-unitypackage.mjs` → `dist/UnityFoundation.unitypackage`
@@ -14,13 +14,13 @@
 
 | フォルダ | 内容 | 主な依存(同梱内) |
 |----------|------|------------------|
-| `Assets/UnityFoundation/Melpomene/` | ゲーム内バグ報告→GitHub Issue(ビルド後も動作) | Common(任意) |
+| `Assets/UnityFoundation/Melpomene/` | ゲーム内バグ報告→GitHub Issue(ビルド後も動作)。GLab-UnityHub 送信先とログ添付・伏せ字 | Network(GLabHub) |
 | `Assets/UnityFoundation/GameEvent/` | レビューダイアログ(2回目スキップ) + AWS イベントログ + Review プレハブ | Network, Common |
-| `Assets/UnityFoundation/Network/` | ワーカープール HTTP クライアント | ― |
+| `Assets/UnityFoundation/Network/` | ワーカープール HTTP クライアント + `GLabHub/`(GLab-UnityHub WebSocket クライアントと `Foundation/GLab Hub` ウィンドウ) | ― |
 | `Assets/UnityFoundation/Common/` | `BuildState` / `Utility`(小ヘルパ) | ― |
 
-依存の目安: **GameEvent を入れるなら Network と Common も必要**。Melpomene は単独で動く
-(報告者名等に Common は使わない)。
+依存の目安: **GameEvent を入れるなら Network と Common も必要**。**Melpomene を入れるなら Network も必要**
+(GLab-UnityHub 送信先が `Network/GLabHub` を使う)。報告者名等に Common は使わない。
 
 ## 外部パッケージ依存(取り込み先プロジェクトに必要)
 
@@ -36,6 +36,8 @@
 - **Melpomene**: `Assets/UnityFoundation/Melpomene/Resources/MelpomeneRuntimeConfig.asset` に
   リポジトリと GitHub トークンを設定(トークン同梱はプレイテスト限定)。詳細は
   `spec/code/Debug/MelpomeneRuntime.md`。
+- **GLab Hub**: メニュー `Foundation > GLab Hub` → セットアップタブでポート(または公開 URL)とトークンを入れて接続テスト。
+  手順は `spec/code/Network/GLabHub.md`。トークンは EditorPrefs にだけ保存する(パッケージ・アセットに含めない)。
 - **Review プレハブ(Addressables)**: `Assets/UnityFoundation/GameEvent/Review/Review.prefab` を
   Addressable に登録し、アドレスを `Assets/UnityFoundation/GameEvent/Review/Review.prefab` にする
   (`ReviewWindow.Build` がこのアドレスでロードする)。

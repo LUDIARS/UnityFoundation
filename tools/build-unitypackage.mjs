@@ -27,6 +27,12 @@ const FOLDERS = {
   "Assets/UnityFoundation/GameEvent": "7040a163ffbd49968ce51a5595f732cb",
   "Assets/UnityFoundation/GameEvent/Review": "ead4718113114babafe64c69bed92170",
   "Assets/UnityFoundation/Network": "d9192dcccc5c4f9da1a5484b0246dd9e",
+  "Assets/UnityFoundation/Network/GLabHub": "e6e66018c18b4b1f9fec7c14d6c339a1",
+  "Assets/UnityFoundation/Network/GLabHub/Api": "e9950588ee974b04a5290ccecb86136c",
+  "Assets/UnityFoundation/Network/GLabHub/Connectivity": "b2215c0be1e34316a5c528c8d6755e87",
+  "Assets/UnityFoundation/Network/GLabHub/Models": "12d71d5f784e4e7aa90094bc3621a82a",
+  "Assets/UnityFoundation/Network/GLabHub/Editor": "758c085d96d44f33911d760aefaa3b61",
+  "Assets/UnityFoundation/Network/GLabHub/Editor/Tabs": "476d180b27a54270a738267001d817a9",
   "Assets/UnityFoundation/Common": "459a4d993c894aaf81f312963a4c98f7",
 };
 
@@ -34,13 +40,31 @@ const FOLDERS = {
 const M = "unity/Assets/Scripts/BaseSystem/Foundation/Melpomene";
 const G = "unity/Assets/Scripts/BaseSystem/GameEvent";
 const N = "unity/Assets/Scripts/BaseSystem/Foundation/Network";
+const GH = `${N}/GLabHub`;
+const GHE = "unity/Assets/Scripts/BaseSystemEditor/Editor/GLabHub";
+
+// srcDir 直下（recursive なら配下すべて）の .cs を dstDir の同じ相対位置へ。
+// 一覧の取り漏れ・改名追従漏れ（旧 MelpomeneIssueClient.cs など）を防ぐため列挙で作る。
+function csFiles(srcDir, dstDir, recursive = false) {
+  const out = [];
+  const walk = (rel) => {
+    const abs = path.join(ROOT, srcDir, rel);
+    for (const ent of fs.readdirSync(abs, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const childRel = rel ? `${rel}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) {
+        if (recursive) walk(childRel);
+      } else if (ent.name.endsWith(".cs")) {
+        out.push([`${srcDir}/${childRel}`, `${dstDir}/${childRel}`]);
+      }
+    }
+  };
+  walk("");
+  return out;
+}
+
 const FILES = [
-  // Melpomene（ゲーム内バグ報告）
-  [`${M}/MelpomeneRuntimeConfig.cs`, "Assets/UnityFoundation/Melpomene/MelpomeneRuntimeConfig.cs"],
-  [`${M}/MelpomeneReportTicket.cs`, "Assets/UnityFoundation/Melpomene/MelpomeneReportTicket.cs"],
-  [`${M}/MelpomeneIssueClient.cs`, "Assets/UnityFoundation/Melpomene/MelpomeneIssueClient.cs"],
-  [`${M}/MelpomeneReporter.cs`, "Assets/UnityFoundation/Melpomene/MelpomeneReporter.cs"],
-  [`${M}/MelpomeneRuntimeBootstrap.cs`, "Assets/UnityFoundation/Melpomene/MelpomeneRuntimeBootstrap.cs"],
+  // Melpomene（ゲーム内バグ報告。GLabHub 送信先は Network/GLabHub に依存）
+  ...csFiles(M, "Assets/UnityFoundation/Melpomene"),
   ["unity/Assets/Resources/MelpomeneRuntimeConfig.asset", "Assets/UnityFoundation/Melpomene/Resources/MelpomeneRuntimeConfig.asset"],
   // GameEvent（レビューダイアログ + AWS イベントログ）
   [`${G}/EventData.cs`, "Assets/UnityFoundation/GameEvent/EventData.cs"],
@@ -57,6 +81,9 @@ const FILES = [
   [`${N}/SequenceBridge.cs`, "Assets/UnityFoundation/Network/SequenceBridge.cs"],
   [`${N}/TaskRequestWorker.cs`, "Assets/UnityFoundation/Network/TaskRequestWorker.cs"],
   [`${N}/WebRequest.cs`, "Assets/UnityFoundation/Network/WebRequest.cs"],
+  // Network/GLabHub（GLab-UnityHub WebSocket クライアント）と Foundation/GLab Hub ウィンドウ（Editor フォルダ）
+  ...csFiles(GH, "Assets/UnityFoundation/Network/GLabHub", true),
+  ...csFiles(GHE, "Assets/UnityFoundation/Network/GLabHub/Editor", true),
   // Common（小ヘルパ）
   ["unity/Assets/Scripts/BaseSystem/Dynamic/BuildState.cs", "Assets/UnityFoundation/Common/BuildState.cs"],
   ["unity/Assets/Scripts/BaseSystem/Foundation/Utility.cs", "Assets/UnityFoundation/Common/Utility.cs"],

@@ -7,7 +7,7 @@ UnityCommandServerの複数起動対応と、設定ファイルベースの起�
 
 ### サーバー起動情報JSONファイル
 
-`musa/terpsichore/unity_command_server.json` を配置：
+`musa/unity-command-server/unity_command_server.json` を配置：
 
 ```json
 {
@@ -43,7 +43,7 @@ UnityCommandServerの複数起動対応と、設定ファイルベースの起�
    - 環境変数よりJSONを優先
 
 3. `.gitignore`
-   - `musa/terpsichore/unity_command_server.json` を追加
+   - `musa/unity-command-server/unity_command_server.json` を追加
 
 ## 処理フロー
 
@@ -51,7 +51,7 @@ UnityCommandServerの複数起動対応と、設定ファイルベースの起�
 
 1. **Unityエディタ起動時**
    - `UnityCommandServer.cs`の静的コンストラクタ実行（[InitializeOnLoad]属性）
-   - `musa/terpsichore/unity_command_server.json`を読み取り
+   - `musa/unity-command-server/unity_command_server.json`を読み取り
    - HTTPサーバー起動（デフォルト: localhost:8686）
 
 2. **外部コマンド実行時**

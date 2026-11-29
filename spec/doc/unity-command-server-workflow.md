@@ -9,7 +9,7 @@ Claude Codeやスクリプトからコンパイルチェック、テスト実行
 
 ### 1. 設定ファイルの作成
 
-`musa/terpsichore/unity_command_server.json` を作成:
+`musa/unity-command-server/unity_command_server.json` を作成:
 
 ```json
 {

@@ -1,3 +1,6 @@
+// MainToolbar API (MainToolbarElement など) は Unity 6000.3 以降にしか無い。
+// それより前のエディタではこの表示だけを外し、コンパイルを止めない。
+#if UNITY_6000_3_OR_NEWER
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -90,3 +93,4 @@ public static class GitBranchIndicator
         }
     }
 }
+#endif

@@ -1,0 +1,32 @@
+{
+  "presetRules": [],
+  "templateRules": [],
+  "name": "GLab Hub Client",
+  "description": "Concordia の GLab-UnityHub (WebSocket) へ Unity から接続するクライアントとエディタウィンドウ。認証・再接続・要求 id の対応付け・各メソッドの型付き API・セットアップ/Discord/Breviarium/Notion/スプリント/カリオペ/仕様タブ。",
+  "membership": [
+    {
+      "pathPattern": "(^|/)unity/Assets/Scripts/BaseSystem/Foundation/Network/GLabHub/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Scripts/BaseSystemEditor/Editor/GLabHub/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Tests/Editor/GLabHub/"
+    },
+    {
+      "pathPattern": "(^|/)spec/code/Network/GLabHub"
+    }
+  ],
+  "cardTemplate": "Summarise the \"GLab Hub Client\" domain: Unity から GLab-UnityHub へ繋ぐ部品と画面。",
+  "mechanics": [
+    "hub-connection",
+    "hub-auth",
+    "hub-rpc",
+    "hub-editor-window",
+    "connectivity-check"
+  ],
+  "specRefs": [
+    "spec/code/Network/GLabHub.md"
+  ],
+  "rationale": "GLab の Unity 開発者が Discord・Notion・スプリント・仕様を Unity 上で扱う入口。サーバ側の契約は Concordia が持つ。"
+}

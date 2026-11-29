@@ -24,7 +24,10 @@ public static class UnityCommandServer
 {
     private const int DefaultPort = 8686;
     private const string ConfigFileName = "unity_command_server.json";
-    private const string ConfigSubDir = "musa/terpsichore";
+    // NOTE: musa/terpsichore/ はスプリント可視化 (GLab Hub のスプリントタブ) に名前を譲ったため退避先へ移した
+    private const string ConfigSubDir = "musa/unity-command-server";
+    // NOTE: 旧配置。見つかれば新配置へ移動し、移動できなければそのまま読む (黙って消さない)
+    private const string PreviousConfigSubDir = "musa/terpsichore";
     private const string EnabledEnvVar = "UNITY_COMMAND_SERVER_ENABLED";
 
     // NOTE: 認証トークン（設定されている場合のみ認証を要求）
@@ -148,14 +151,19 @@ public static class UnityCommandServer
         string unityProjectPath = Path.GetDirectoryName(Application.dataPath);
         string projectRoot = Path.GetDirectoryName(unityProjectPath);
 
-        // NOTE: 新パス musa/terpsichore/ を優先、旧パス(ルート直下)にフォールバック
+        // NOTE: 新パス musa/unity-command-server/ を優先、旧パス(musa/terpsichore/ → ルート直下)にフォールバック
         string newConfigPath = Path.Combine(projectRoot, ConfigSubDir, ConfigFileName);
+        string previousConfigPath = Path.Combine(projectRoot, PreviousConfigSubDir, ConfigFileName);
         string legacyConfigPath = Path.Combine(projectRoot, ConfigFileName);
 
         string configPath = null;
         if (File.Exists(newConfigPath))
         {
             configPath = newConfigPath;
+        }
+        else if (File.Exists(previousConfigPath))
+        {
+            configPath = MigrateConfig(previousConfigPath, newConfigPath, projectRoot);
         }
         else if (File.Exists(legacyConfigPath))
         {
@@ -517,6 +525,28 @@ public static class UnityCommandServer
         lock (stateLock)
         {
             return compileWarnings.ToArray();
+        }
+    }
+
+    /// <summary>
+    /// 旧配置 (musa/terpsichore/) の設定を新配置へ移す。移動に失敗したら旧配置をそのまま使う。
+    /// </summary>
+    private static string MigrateConfig(string fromPath, string toPath, string projectRoot)
+    {
+        try
+        {
+            string newDir = Path.Combine(projectRoot, ConfigSubDir);
+            if (!Directory.Exists(newDir))
+                Directory.CreateDirectory(newDir);
+            File.Move(fromPath, toPath);
+            Debug.Log($"[UnityCommandServer] Config moved from {PreviousConfigSubDir}/{ConfigFileName} to {ConfigSubDir}/{ConfigFileName}");
+            return toPath;
+        }
+        catch (Exception e)
+        {
+            // NOTE: 移動失敗時は旧配置を読み続ける (サーバは起動させる)
+            Debug.LogWarning($"[UnityCommandServer] Could not move config to {ConfigSubDir}/ ({e.Message}). Using {PreviousConfigSubDir}/{ConfigFileName}.");
+            return fromPath;
         }
     }
 

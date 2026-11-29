@@ -25,6 +25,8 @@ namespace Foundation.Melpomene
         MelpomeneRuntimeCategory _category = MelpomeneRuntimeCategory.Bug;
         MelpomeneRuntimePriority _priority = MelpomeneRuntimePriority.Medium;
         string _status = "";
+        bool _includeRuntimeLog;
+        bool _includeLogFileTail;
         Vector2 _descScroll;
 
         Rect _windowRect;
@@ -39,6 +41,8 @@ namespace Foundation.Melpomene
             _config = config;
             _target = MelpomeneSubmitTargetFactory.Create(config);
             _userName = SystemInfo.deviceName;
+            _includeRuntimeLog = config.attachRuntimeLogByDefault;
+            _includeLogFileTail = config.attachLogFileTailByDefault;
         }
 
         void Update()
@@ -99,7 +103,9 @@ namespace Foundation.Melpomene
                 {
                     var missing = _config.submitMode == MelpomeneSubmitMode.Relay
                         ? "relayUrl"
-                        : "repositoryOwner / repositoryName / accessToken";
+                        : _config.submitMode == MelpomeneSubmitMode.GLabHub
+                            ? "glabHubUrl / repositoryOwner / repositoryName"
+                            : "repositoryOwner / repositoryName / accessToken";
                     GUILayout.Label($"⚠ 設定が未完成です（{missing}）。\n" +
                                     "Resources/MelpomeneRuntimeConfig を設定してください。");
                 }
@@ -122,6 +128,20 @@ namespace Foundation.Melpomene
 
                 GUILayout.Label("優先度");
                 _priority = (MelpomeneRuntimePriority)GUILayout.SelectionGrid((int)_priority, PriorityLabels, 4);
+
+                if (_config.submitMode == MelpomeneSubmitMode.GLabHub)
+                {
+                    GUILayout.Label("ログ添付(トークン・メール・ユーザー名は伏せ字にして送信)");
+                    using (new GuiDisabledScope(!MelpomeneLogCollector.IsInstalled))
+                    {
+                        _includeRuntimeLog = GUILayout.Toggle(_includeRuntimeLog && MelpomeneLogCollector.IsInstalled, "実行中ログを添付");
+                    }
+                    using (new GuiDisabledScope(!MelpomeneLogFileTail.IsAvailable))
+                    {
+                        _includeLogFileTail = GUILayout.Toggle(_includeLogFileTail && MelpomeneLogFileTail.IsAvailable,
+                            $"{MelpomeneLogFileTail.FileName} の末尾を添付");
+                    }
+                }
 
                 GUILayout.Space(8f);
 
@@ -171,6 +191,8 @@ namespace Foundation.Melpomene
                     ? $"{Screen.width}x{Screen.height} dpi:{Screen.dpi:F0}"
                     : "",
                 timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                includeRuntimeLog = _includeRuntimeLog,
+                includeLogFileTail = _includeLogFileTail,
             };
 
             var result = await _target.SubmitAsync(ticket);

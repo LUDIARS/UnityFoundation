@@ -1,0 +1,29 @@
+{
+  "presetRules": [],
+  "templateRules": [],
+  "name": "MUSA Tools",
+  "description": "MUSA のエディタツール群 (Unity コマンドサーバ、Musa ウィンドウ、設定)。",
+  "membership": [
+    {
+      "pathPattern": "(^|/)unity/Assets/Musa/"
+    },
+    {
+      "pathPattern": "(^|/)musa/"
+    },
+    {
+      "pathPattern": "(^|/)spec/tools/"
+    },
+    {
+      "pathPattern": "(^|/)spec/doc/unity-command-server"
+    }
+  ],
+  "cardTemplate": "Summarise the \"MUSA Tools\" domain: エディタ支援ツール。",
+  "mechanics": [
+    "unity-command-server",
+    "musa-window"
+  ],
+  "specRefs": [
+    "spec/tools/Musa.md"
+  ],
+  "rationale": "AI やツールからエディタを操作する補助。ゲームのランタイムには入らない。"
+}

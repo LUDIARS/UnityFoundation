@@ -56,5 +56,22 @@ namespace Foundation.Tests.Editor
             config.relayUrl = "https://example.com/api/melpomene/report";
             Assert.IsTrue(config.IsValid);
         }
+
+        [Test]
+        public void IsValid_GLabHub_RequiresHubUrlAndRepository()
+        {
+            var config = NewConfig();
+            config.submitMode = MelpomeneSubmitMode.GLabHub;
+            config.repositoryOwner = "owner";
+            config.repositoryName = "repo";
+            // glabHubUrl 未設定。トークンはアセットに持たないので IsValid の判定に含めない。
+            Assert.IsFalse(config.IsValid);
+
+            config.glabHubUrl = "wss://hub.example.test/v1/glab-unity/ws";
+            Assert.IsTrue(config.IsValid);
+
+            config.repositoryName = "";
+            Assert.IsFalse(config.IsValid);
+        }
     }
 }

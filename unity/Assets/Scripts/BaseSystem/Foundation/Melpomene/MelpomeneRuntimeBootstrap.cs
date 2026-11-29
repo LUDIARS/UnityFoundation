@@ -11,6 +11,17 @@ namespace Foundation.Melpomene
     {
         static GameObject _instance;
 
+        /// <summary>
+        /// ログ収集はシーン読込より前に開始し、起動直後のログも報告に添付できるようにする。
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void InstallLogCollector()
+        {
+            var config = MelpomeneRuntimeConfig.Load();
+            if (config == null || !config.collectLogs || !IsEnabled(config)) return;
+            MelpomeneLogCollector.Install();
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Bootstrap()
         {
@@ -19,9 +30,7 @@ namespace Foundation.Melpomene
             var config = MelpomeneRuntimeConfig.Load();
             if (config == null) return;
 
-            // リリースビルドでは既定で無効。開発ビルド・エディタ・明示フラグ時のみ有効化。
-            bool enabled = Application.isEditor || Debug.isDebugBuild || config.enableInReleaseBuild;
-            if (!enabled) return;
+            if (!IsEnabled(config)) return;
 
             _instance = new GameObject("[MelpomeneReporter]");
             Object.DontDestroyOnLoad(_instance);
@@ -29,6 +38,12 @@ namespace Foundation.Melpomene
             reporter.Initialize(config);
 
             Debug.Log("[Melpomene] Runtime reporter started.");
+        }
+
+        /// <summary>リリースビルドでは既定で無効。開発ビルド・エディタ・明示フラグ時のみ有効化。</summary>
+        static bool IsEnabled(MelpomeneRuntimeConfig config)
+        {
+            return Application.isEditor || Debug.isDebugBuild || config.enableInReleaseBuild;
         }
     }
 }

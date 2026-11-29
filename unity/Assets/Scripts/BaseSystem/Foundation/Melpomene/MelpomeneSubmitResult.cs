@@ -11,6 +11,9 @@ namespace Foundation.Melpomene
         public string IssueUrl;
         public string Error;
 
+        /// <summary>Uploaded log attachment links (GLab-UnityHub only; null for other targets).</summary>
+        public string[] LogUrls;
+
         /// <summary>失敗結果を生成する。</summary>
         public static MelpomeneSubmitResult Fail(string error)
         {

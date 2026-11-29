@@ -4,7 +4,7 @@
 入力内容をその場で **GitHub Issue** として作成するほか、トークンをクライアントへ
 載せない**任意のリレーサーバ**へも送れる(送信先は選択式)。
 
-> 送信先の選択(GitHubDirect / Relay)の契約は [MelpomeneDestination](./MelpomeneDestination.md) を参照。
+> 送信先の選択(GitHubDirect / Relay / GLabHub)の契約は [MelpomeneDestination](./MelpomeneDestination.md) を参照。
 
 Editor 専用の [Melpomene](./Melpomene.md)（シーンビューから Issue を作るデバッグツール）とは別物で、
 こちらは **ランタイム**で動く最小スコープ版（バグ報告フォームのみ）。両者は併存できる。
@@ -16,12 +16,14 @@ Editor 専用の [Melpomene](./Melpomene.md)（シーンビューから Issue �
 | ファイル | 役割 |
 |----------|------|
 | `MelpomeneRuntimeConfig.cs` | 接続設定（ScriptableObject、Resources からロード）。`submitMode` で送信先を選択 |
-| `MelpomeneSubmitMode.cs` | 送信モード enum（GitHubDirect / Relay） |
+| `MelpomeneSubmitMode.cs` | 送信モード enum（GitHubDirect / Relay / GLabHub） |
 | `MelpomeneReportTicket.cs` | 報告チケット（Issue タイトル/本文を生成） |
 | `MelpomeneSubmitResult.cs` | 送信結果の共有 struct（`Ok` / `Fail` ヘルパ） |
 | `IMelpomeneSubmitTarget.cs` | 送信先インターフェース（`SubmitAsync` + `DisplayName`） |
 | `MelpomeneGitHubTarget.cs` | GitHub Issues API 直送（旧 `MelpomeneIssueClient`、`UnityWebRequest` + UniTask） |
 | `MelpomeneRelayTarget.cs` | 任意のリレーサーバへ POST（トークン非同梱） |
+| `MelpomeneGLabHubTarget.cs` | GLab-UnityHub へログ添付付きで POST（[GLabHub.md](../Network/GLabHub.md)） |
+| `MelpomeneLogCollector.cs` / `MelpomeneLogBuffer.cs` / `MelpomeneLogRedactor.cs` | 実行中ログのリングバッファと伏せ字 |
 | `MelpomeneSubmitTargetFactory.cs` | `submitMode` から送信先実装を選ぶ（純ロジック・単体テスト対象） |
 | `MelpomeneLabelBuilder.cs` | 送信先共通のラベル組み立て（defaultLabels + priority + category） |
 | `MelpomeneReporter.cs` | ゲーム内 UI（IMGUI オーバーレイ）。入力→送信。送信先名を表示 |

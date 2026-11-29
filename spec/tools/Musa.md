@@ -21,7 +21,7 @@ Musa本体はUnity Editorで `unity/Assets/Musa/` フォルダが認識されれ
 
 #### 設定ファイルの作成
 
-`musa/terpsichore/unity_command_server.json` を作成:
+`musa/unity-command-server/unity_command_server.json` を作成:
 
 ```json
 {
@@ -130,9 +130,9 @@ Claude Code Bridgeサーバー（localhost:3456）が起動していれば自動
 
 3つのメインタブで構成:
 
-#### Terpsichore タブ
+#### Command Server タブ (旧 Terpsichore タブ)
 
-外部コマンド連携の管理。
+外部コマンド連携の管理。Terpsichore の名前はスプリント可視化 (`Foundation/GLab Hub` のスプリントタブ、[GLabHub.md](../code/Network/GLabHub.md)) に移したため改名した。設定ファイルは `musa/terpsichore/` から `musa/unity-command-server/` へ移した (旧配置にあれば起動時に自動で移動する)。
 
 | サブタブ | 機能 |
 |---|---|
@@ -247,7 +247,7 @@ Unityパッケージの更新を一括管理する。
 
 ### PR Watcher
 
-**メニュー**: MusaWindow > Terpsichore > Watcher タブ
+**メニュー**: MusaWindow > Command Server > Watcher タブ
 
 PRの監視・自動処理を行う。
 
@@ -292,7 +292,7 @@ PRの監視・自動処理を行う。
 | ファイル | パス | 用途 |
 |---|---|---|
 | `musa_settings.json` | `musa/` | Google Drive認証・アセット設定 |
-| `unity_command_server.json` | `musa/terpsichore/` | UnityCommandServer設定 |
+| `unity_command_server.json` | `musa/unity-command-server/` | UnityCommandServer設定 |
 | `settings.json` | `musa/melpomene/` | Melpomene設定（OAuth情報等） |
 | `google_token.json` | `musa/melpomene/` | Google OAuthトークン |
 | `asset_catalog_cache.json` | プロジェクトルート | ローカルカタログキャッシュ |
