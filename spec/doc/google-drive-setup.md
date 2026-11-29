@@ -37,6 +37,13 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
 1. 左メニューの **「Google Auth Platform」** を開きます。
    (古い画面では「API とサービス」→「OAuth 同意画面」という名前です)
 2. **「ブランディング」**: アプリ名 (例: `My Unity Drive`)・サポート用メール (自分の Gmail) を入れて保存します。
+
+   旧画面の「アプリ情報」の例です。画面は変わることがあります。
+
+   ![旧 OAuth 同意画面のアプリ名とサポート用メールの入力欄](images/google-drive-setup/step-03-oauth-app-information.gif)
+
+   出典: [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) — Google, CC BY 4.0
+
 3. **「対象」(Audience)**: ユーザーの種類は **「外部」** を選び、「テストユーザー」に**自分の Gmail** を追加します。
 4. 同じ「対象」の画面で、**公開ステータスを「本番環境」にします** (「アプリを公開」)。
    - 「テスト」のままだと、受け取った鍵が **7 日で使えなくなります**。
@@ -55,6 +62,12 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
    ```
    https://developers.google.com/oauthplayground
    ```
+
+   旧画面の入力欄の例です。「承認済みのリダイレクト URI」には上記の Playground の URL を入れます。
+
+   ![旧 OAuth クライアント作成画面のウェブ アプリケーションと承認済みのリダイレクト URI 欄](images/google-drive-setup/step-04-oauth-web-client.gif)
+
+   出典: [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) — Google, CC BY 4.0
 
 4. 作成すると **クライアント ID** と **クライアント シークレット** が表示されます。手元に控えます。
 
@@ -159,6 +172,13 @@ Google の画面は時期によって名前や配置が変わります。この�
 - [Setting up OAuth 2.0 - API Console Help](https://support.google.com/googleapi/answer/6158849?hl=en)
 - [Setup | Web guides | Google for Developers](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
 - [OAuth Playground | Google Ads API](https://developers.google.com/google-ads/api/docs/oauth/playground)
+
+## 画像の出典とライセンス
+
+| 画像 | 元ページ | ライセンス | 取得日 | 改変 |
+| --- | --- | --- | --- | --- |
+| [手順 3 の OAuth 同意画面](images/google-drive-setup/step-03-oauth-app-information.gif) | [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) | [Google, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-30 | 改変なし |
+| [手順 4 の OAuth クライアント作成画面](images/google-drive-setup/step-04-oauth-web-client.gif) | [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) | [Google, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-30 | 改変なし |
 
 ## 補足 (開発者向け)
 

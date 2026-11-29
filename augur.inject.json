@@ -1,6 +1,9 @@
 {
   "service": "unityfoundation",
-  "include": ["script/read-praeforma-package-pins.mjs"],
+  "include": [
+    "script/read-praeforma-package-pins.mjs",
+    "script/read-google-drive-setup-images.test.mjs"
+  ],
   "rules": {
     "contract-wrap": true
   }
