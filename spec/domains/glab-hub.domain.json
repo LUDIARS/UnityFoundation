@@ -15,6 +15,12 @@
     },
     {
       "pathPattern": "(^|/)spec/code/Network/GLabHub"
+    },
+    {
+      "pathPattern": "(^|/)spec/code/Tools/PraeformaIntegration[.]md$"
+    },
+    {
+      "pathPattern": "(^|/)script/(read-praeforma-package-pins[.]mjs|contracts/praeforma-package-pins[.]contract[.]mjs)$"
     }
   ],
   "cardTemplate": "Summarise the \"GLab Hub Client\" domain: Unity から GLab-UnityHub へ繋ぐ部品と画面。",
@@ -23,10 +29,12 @@
     "hub-auth",
     "hub-rpc",
     "hub-editor-window",
-    "connectivity-check"
+    "connectivity-check",
+    "praeforma-editor-links"
   ],
   "specRefs": [
-    "spec/code/Network/GLabHub.md"
+    "spec/code/Network/GLabHub.md",
+    "spec/code/Tools/PraeformaIntegration.md"
   ],
   "rationale": "GLab の Unity 開発者が Discord・Notion・スプリント・仕様を Unity 上で扱う入口。サーバ側の契約は Concordia が持つ。"
 }

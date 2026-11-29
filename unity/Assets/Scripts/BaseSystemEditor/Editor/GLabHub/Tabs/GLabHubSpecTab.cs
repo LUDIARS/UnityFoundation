@@ -15,6 +15,7 @@ namespace Foundation.GLabHubEditor
     public sealed class GLabHubSpecTab : IGLabHubWindowTab
     {
         readonly GLabHubAsyncOperation _op;
+        readonly GLabHubPraeformaLinks _praeformaLinks = new GLabHubPraeformaLinks();
         readonly Dictionary<string, string> _bodies = new Dictionary<string, string>();
         List<GLabHubSpecItem> _items = new List<GLabHubSpecItem>();
         GLabHubSpecDocument _document;
@@ -41,6 +42,7 @@ namespace Foundation.GLabHubEditor
 
         public void OnGUI()
         {
+            _praeformaLinks.OnGUI();
             if (!GLabHubEditorGui.RequireConnection()) return;
 
             using (new EditorGUILayout.HorizontalScope())

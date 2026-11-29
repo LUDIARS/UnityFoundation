@@ -185,6 +185,7 @@ GLab チームの Unity 開発用ウィンドウ。GLab-UnityHub 経由で Disco
 
 **セットアップ:** Discord で `/glab-unity-token issue` → ウィンドウの「セットアップ」タブに貼り付け → 「接続テスト」。
 手順と仕様は [spec/code/Network/GLabHub.md](spec/code/Network/GLabHub.md)。トークンは EditorPrefs にだけ保存され、リポジトリには書かれません。
+断片登録と GameView 仕様オーバーレイは [Praeforma のセットアップ手順](spec/code/Tools/PraeformaIntegration.md) を参照してください。
 
 ## 追加機能
 

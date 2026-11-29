@@ -578,6 +578,22 @@
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.modules.subsystems": "1.0.0"
       }
+    },
+    "jp.ludiars.praeforma": {
+      "version": "https://github.com/LUDIARS/Praeforma.git?path=Packages/jp.ludiars.praeforma#a4e9593d32aa641383e5735f2af5427b326c0cd2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a4e9593d32aa641383e5735f2af5427b326c0cd2"
+    },
+    "jp.ludiars.praeforma.tela": {
+      "version": "https://github.com/LUDIARS/Praeforma.git?path=Packages/jp.ludiars.praeforma.tela#a4e9593d32aa641383e5735f2af5427b326c0cd2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "jp.ludiars.praeforma": "0.1.0"
+      },
+      "hash": "a4e9593d32aa641383e5735f2af5427b326c0cd2"
     }
   }
 }

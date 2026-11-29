@@ -3,6 +3,7 @@
     "rootNamespace": "Foundation.Tests.Editor",
     "references": [
         "BasySystem",
+        "BasySystemEditor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

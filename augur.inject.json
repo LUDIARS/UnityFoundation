@@ -1,0 +1,7 @@
+{
+  "service": "unityfoundation",
+  "include": ["script/read-praeforma-package-pins.mjs"],
+  "rules": {
+    "contract-wrap": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "contractsDir": "script/contracts",
+  "importFrom": "./contracts/contract-runtime.mjs",
+  "runtimeFile": "script/contracts/contract-runtime.mjs",
+  "contracts": [
+    {
+      "id": "C-1",
+      "criterion": "C-1 readPraeformaPackagePins(): Praeforma 本体と Tela が .meta 同梱版 a4e9593d32aa641383e5735f2af5427b326c0cd2 に固定され、UPM のロックと Tela の本体依存が整合する",
+      "symbol": "readPraeformaPackagePins",
+      "file": "script/read-praeforma-package-pins.mjs",
+      "module": "script/contracts/praeforma-package-pins.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
+    }
+  ]
+}

@@ -8,6 +8,8 @@ Discord・Breviarium・Notion タスクボード・スプリント (テルプシ
 - サーバ (Hub) 側は Concordia リポで実装する。メッセージ形式・メソッド名・close code はこの文書と Hub で共通。
 - 対象 Unity: 6000.6.11f1 (`unity/ProjectSettings/ProjectVersion.txt`)
 
+仕様タブから Praeforma の断片登録と GameView オーバーレイ設定も開ける。Praeforma 側の認証や Tela の配置は [Praeforma のセットアップ手順](../Tools/PraeformaIntegration.md) を参照。
+
 ## セットアップ手順
 
 ### 1. トークンを発行する (Discord)

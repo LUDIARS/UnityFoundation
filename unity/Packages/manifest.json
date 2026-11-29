@@ -51,6 +51,8 @@
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "jp.ludiars.praeforma": "https://github.com/LUDIARS/Praeforma.git?path=Packages/jp.ludiars.praeforma#a4e9593d32aa641383e5735f2af5427b326c0cd2",
+    "jp.ludiars.praeforma.tela": "https://github.com/LUDIARS/Praeforma.git?path=Packages/jp.ludiars.praeforma.tela#a4e9593d32aa641383e5735f2af5427b326c0cd2"
   }
 }
