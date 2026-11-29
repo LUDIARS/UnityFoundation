@@ -118,7 +118,7 @@
 ### Discord用
 ```json
 {
-  "webhook_url": "https://discord.com/api/webhooks/123456789/XXXXXXXXXXXX",
+  "webhook_url": "https://discord.com/api/webhooks/<webhook-id>/<token>",
   "platform": "discord",
   "notify_time": "09:00",
   "timezone": "Asia/Tokyo",
