@@ -30,6 +30,8 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
 1. 左メニュー「API とサービス」→「ライブラリ」。
 2. 「Google Drive API」を検索して開き、「有効にする」を押します。
 
+詳しくは [Google Workspace API を有効にする](https://developers.google.com/workspace/guides/enable-apis#google-cloud-console) を参照してください。
+
 ## 手順 3. ログイン画面 (OAuth 同意画面) を用意する
 
 > 公式の手順ページ (画面の見本はこちら): [Setting up OAuth 2.0 (Google ヘルプ)](https://support.google.com/googleapi/answer/6158849?hl=en) / [Setup (Google for Developers)](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
@@ -45,6 +47,8 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
    出典: [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) — Google, CC BY 4.0
 
 3. **「対象」(Audience)**: ユーザーの種類は **「外部」** を選び、「テストユーザー」に**自分の Gmail** を追加します。
+
+   「対象」の開き方とテストユーザーの追加は、[OAuth 同意画面を設定する](https://developers.google.com/workspace/guides/configure-oauth-consent) も参照できます。
 4. 同じ「対象」の画面で、**公開ステータスを「本番環境」にします** (「アプリを公開」)。
    - 「テスト」のままだと、受け取った鍵が **7 日で使えなくなります**。
    - 自分だけで使う分には Google の審査は不要です。ログイン時に「Google はこのアプリを確認していません」と出ますが、
@@ -75,7 +79,7 @@ Musa の **Asset Importer** (`Tools/Musa/Asset Importer`) と **Asset Uploader**
 
 Google 公式のブラウザ道具 **OAuth 2.0 Playground** を使います。
 
-> 公式の手順ページ (画面の見本はこちら): [OAuth Playground の使い方 (Google Ads API のガイド。Drive でも操作は同じ)](https://developers.google.com/google-ads/api/docs/oauth/playground)
+> 公式の手順ページ (画面の見本はこちら): [OAuth Playground の使い方 (Search Ads 360 API の例)](https://developers.google.com/search-ads/reporting/concepts/oauth-playground)
 
 1. <https://developers.google.com/oauthplayground> を開きます。
 2. 右上の歯車 (⚙) を押し、**「Use your own OAuth credentials」にチェック**を入れ、
@@ -91,6 +95,12 @@ Google 公式のブラウザ道具 **OAuth 2.0 Playground** を使います。
    | 読み書き (Asset Uploader も使う) | `https://www.googleapis.com/auth/drive` |
 
    > `.../auth/drive.file` は選ばないでください。この値だと、人から共有されたフォルダの中身が見えません。
+
+   画像は Search Ads 360 API の例です。Drive の設定では、下部の「Input your own scopes」に表の値を入れます。
+
+   ![OAuth Playground の Step 1 にあるスコープ入力欄と Authorize APIs ボタン](images/google-drive-setup/step-05-oauth-playground-authorize.png)
+
+   出典: [OAuth Playground](https://developers.google.com/search-ads/reporting/concepts/oauth-playground) — Google, CC BY 4.0
 
 4. **共有を受ける Gmail** でログインし、許可します。
 5. 「Step 2」で「Exchange authorization code for tokens」を押します。
@@ -171,7 +181,7 @@ Google の画面は時期によって名前や配置が変わります。この�
 
 - [Setting up OAuth 2.0 - API Console Help](https://support.google.com/googleapi/answer/6158849?hl=en)
 - [Setup | Web guides | Google for Developers](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
-- [OAuth Playground | Google Ads API](https://developers.google.com/google-ads/api/docs/oauth/playground)
+- [OAuth Playground | Search Ads 360 Reporting API](https://developers.google.com/search-ads/reporting/concepts/oauth-playground)
 
 ## 画像の出典とライセンス
 
@@ -179,6 +189,7 @@ Google の画面は時期によって名前や配置が変わります。この�
 | --- | --- | --- | --- | --- |
 | [手順 3 の OAuth 同意画面](images/google-drive-setup/step-03-oauth-app-information.gif) | [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) | [Google, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-30 | 改変なし |
 | [手順 4 の OAuth クライアント作成画面](images/google-drive-setup/step-04-oauth-web-client.gif) | [Storebuilder Blueprint](https://developers.google.com/merchant/storebuilder/online/prerequisites) | [Google, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-30 | 改変なし |
+| [手順 5 の OAuth Playground の Step 1](images/google-drive-setup/step-05-oauth-playground-authorize.png) | [OAuth Playground](https://developers.google.com/search-ads/reporting/concepts/oauth-playground) | [Google, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2026-11-30 | 改変なし |
 
 ## 補足 (開発者向け)
 

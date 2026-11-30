@@ -13,4 +13,4 @@ export function readGoogleDriveSetupImages() {
 // @ts-expect-error augur-inject
 readGoogleDriveSetupImages = contract(readGoogleDriveSetupImages, { ...augurContract_ef6687fb, contractId: 'C-2', mode: 'enforce', sample: 1, where: 'script/read-google-drive-setup-images.test.mjs:4', rule: 'contract-wrap', id: 'ef6687fb' }); /* augur-inject:contract-wrap:ef6687fb */
 
-test("Google Drive setup screenshots retain the originals and attribution", readGoogleDriveSetupImages);
+test("Google Drive setup screenshots in steps 3–5 retain the originals and attribution", readGoogleDriveSetupImages);

@@ -15,7 +15,7 @@
     },
     {
       "id": "C-2",
-      "criterion": "C-2 readGoogleDriveSetupImages(): 手順3と4の公式画像が原本と一致し、所定の手順・画像直下・一覧に掲載情報が揃っている",
+      "criterion": "C-2 readGoogleDriveSetupImages(): 手順3・4・5の公式画像が原本と一致し、所定の手順・画像直下・一覧に掲載情報が揃っている",
       "symbol": "readGoogleDriveSetupImages",
       "file": "script/read-google-drive-setup-images.test.mjs",
       "module": "script/contracts/test/google-drive-setup-images.contract.mjs",
