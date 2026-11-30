@@ -39,6 +39,42 @@
       "module": "script/contracts/test/remote-spec.contract.ts",
       "mode": "observe",
       "sample": 1
+    },
+    {
+      "id": "C-5",
+      "criterion": "C-5 readGcSetting(): インクリメンタル GC が有効で ProjectSettings.asset の差分はその設定のみ",
+      "symbol": "readGcSetting",
+      "file": "script/read-unity-performance-settings.mjs",
+      "module": "script/contracts/unity-performance-1.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
+    },
+    {
+      "id": "C-6",
+      "criterion": "C-6 readPlayModeSetup(): 再生時のドメインとシーンの再読み込みを省略し、ランタイム状態の初期化を Editor に限定する",
+      "symbol": "readPlayModeSetup",
+      "file": "script/read-unity-performance-settings.mjs",
+      "module": "script/contracts/unity-performance-2.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
+    },
+    {
+      "id": "C-7",
+      "criterion": "C-7 readRenderingPackages(): 旧 Post Processing が manifest とロックの依存関係に存在せず、残した直接依存がロックと一致する",
+      "symbol": "readRenderingPackages",
+      "file": "script/read-unity-performance-settings.mjs",
+      "module": "script/contracts/unity-performance-3.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
+    },
+    {
+      "id": "C-8",
+      "criterion": "C-8 readUrpAuditGuide(): README から URP 設定の点検手順へ移動でき、操作・読み方・見直し方・記録先を確認できる",
+      "symbol": "readUrpAuditGuide",
+      "file": "script/read-unity-performance-settings.mjs",
+      "module": "script/contracts/unity-performance-4.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
     }
   ]
 }

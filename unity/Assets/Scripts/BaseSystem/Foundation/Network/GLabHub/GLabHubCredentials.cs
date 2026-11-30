@@ -24,6 +24,24 @@ namespace Foundation.GLabHub
 
         public static Func<string> UrlProvider { get; set; }
 
+#if UNITY_EDITOR
+        static Func<string> _editorTokenProvider;
+        static Func<string> _editorUrlProvider;
+
+        public static void SetEditorProviders(Func<string> tokenProvider, Func<string> urlProvider)
+        {
+            _editorTokenProvider = tokenProvider;
+            _editorUrlProvider = urlProvider;
+            ResetPlayModeState();
+        }
+
+        internal static void ResetPlayModeState()
+        {
+            TokenProvider = _editorTokenProvider;
+            UrlProvider = _editorUrlProvider;
+        }
+#endif
+
         public static string ResolveToken() => Resolve(TokenProvider, TokenEnvVar, "token");
 
         public static string ResolveUrl() => Resolve(UrlProvider, UrlEnvVar, "url");

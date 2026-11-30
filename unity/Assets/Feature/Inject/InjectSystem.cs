@@ -8,6 +8,14 @@ public static class InjectSystem
     private static ParamInjectSettings _paramInjectSettings;
     private static bool _isInitialized;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _paramInjectSettings = null;
+        _isInitialized = false;
+    }
+#endif
+
     private const string PARAM_INJECT_SETTINGS_PATH = "Assets/DataAsset/Params/ParamInjectSettings.asset";
     private const string RESOURCES_PATH = "ParamInjectSettings";
 

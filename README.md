@@ -21,6 +21,7 @@ Foundationは、Unityゲーム開発における共通機能を再利用可能�
 
 - [Google Drive 連携 (個人の Gmail で共有を受ける)](spec/doc/google-drive-setup.md)
 - [Foundation Remote を自分の PC で動かす](spec/doc/foundation-remote-personal-setup.md)
+- [Project Auditor で URP 設定を点検する](spec/doc/project-auditor-urp-check.md)
 
 ## 必要環境
 

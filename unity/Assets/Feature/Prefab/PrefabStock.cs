@@ -24,6 +24,14 @@ public static class PrefabStock
     private static GameObject _poolRootObject;
     private static bool _isInitialized;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        ClearAllPools();
+        _prefabDic = null;
+    }
+#endif
+
     private const string PREFAB_DICTIONARY_PATH = "Assets/DataAsset/PrefabDictionary.asset";
 
     /// <summary>

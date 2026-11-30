@@ -11,12 +11,25 @@ namespace Foundation.Melpomene
     {
         static GameObject _instance;
 
+#if UNITY_EDITOR
+        internal static void ResetPlayModeState()
+        {
+            _instance = null;
+            MelpomeneRuntimeConfig.ResetPlayModeState();
+            MelpomeneLogCollector.Uninstall();
+        }
+#endif
+
         /// <summary>
         /// ログ収集はシーン読込より前に開始し、起動直後のログも報告に添付できるようにする。
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void InstallLogCollector()
         {
+#if UNITY_EDITOR
+            // 前回のログ購読を解除してから、新しい再生の収集を始める。
+            ResetPlayModeState();
+#endif
             var config = MelpomeneRuntimeConfig.Load();
             if (config == null || !config.collectLogs || !IsEnabled(config)) return;
             MelpomeneLogCollector.Install();

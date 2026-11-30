@@ -10,6 +10,13 @@ public class WorldTimeComposer
 {
     private static WorldTimeComposer _instance;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _instance = null;
+    }
+#endif
+
     /// <summary>
     /// シングルトンインスタンス
     /// </summary>

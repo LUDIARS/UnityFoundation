@@ -23,6 +23,14 @@ public class SceneLoader
     //シーン依存系
     static SceneDependencies _sceneDependencies;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _sceneDependencies = null;
+        _sceneDBCache = null;
+    }
+#endif
+
 
     static public void CheckScene()
     {

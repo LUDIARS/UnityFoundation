@@ -18,7 +18,9 @@ public class GameSettings
     /// チームで個別に設定してください
     /// NOTE: @PlaySceneは現在設定中のシーンが
     /// </summary>
-    static Dictionary<string, SceneSetting> _sceneTypeDic = new Dictionary<string, SceneSetting>()
+    static Dictionary<string, SceneSetting> _sceneTypeDic = CreateSceneSettings();
+
+    static Dictionary<string, SceneSetting> CreateSceneSettings() => new Dictionary<string, SceneSetting>()
     {
         {
             "Ingame" ,
@@ -54,5 +56,10 @@ public class GameSettings
 
 #if UNITY_EDITOR
     public static Dictionary<string, SceneSetting> SceneTypeDic => _sceneTypeDic;
+
+    internal static void ResetPlayModeState()
+    {
+        _sceneTypeDic = CreateSceneSettings();
+    }
 #endif
 }

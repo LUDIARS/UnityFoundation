@@ -13,6 +13,13 @@ public class GameEventRecorder
     static GameEventRecorder _instance = new GameEventRecorder();
     private GameEventRecorder() { }
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _instance = new GameEventRecorder();
+    }
+#endif
+
     class EventRecord
     {
         public string GameHash;
@@ -228,6 +235,9 @@ public class GameEventRecorder
 
     static public async void SendEventData(string situation, GameEventData data)
     {
+#if UNITY_EDITOR
+        var recorder = _instance;
+#endif
         if (IsSkipAction)
         {
             Debug.Log("GameEventRecorder.SendEventData();");
@@ -244,6 +254,9 @@ public class GameEventRecorder
         data.DataPack("Time", DateTime.Now);
         await Network.WebRequest.PostRequest(baseuri + "Event", packet);
 
+#if UNITY_EDITOR
+        if (!ReferenceEquals(recorder, _instance)) return;
+#endif
         _instance._lastSend = DateTime.Now;
         _instance._lastSendType = SEND_TYPE.Event;
     }

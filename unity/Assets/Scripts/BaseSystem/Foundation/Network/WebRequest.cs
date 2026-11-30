@@ -37,6 +37,13 @@ namespace Network
         //このクラスはstatic的に機能する
         static WebRequest Instance = new WebRequest();
 
+#if UNITY_EDITOR
+        internal static void ResetPlayModeState()
+        {
+            Instance = new WebRequest();
+        }
+#endif
+
         List<TaskRequestWorker> _worker = new List<TaskRequestWorker>();
         CancellationToken ct;
 
@@ -63,14 +70,14 @@ namespace Network
         /// <summary>
         /// ワーカー設定
         /// </summary>
-        static TaskRequestWorker GetWorker()
+        TaskRequestWorker GetWorker()
         {
             TaskRequestWorker ret = null;
-            var active = Instance._worker.Where(r => r.IsActive == false);
+            var active = _worker.Where(r => r.IsActive == false);
             if (active.Count() == 0)
             {
                 ret = new TaskRequestWorker();
-                Instance._worker.Add(ret);
+                _worker.Add(ret);
             }
             else
             {
@@ -88,7 +95,7 @@ namespace Network
         static public async UniTask<string> GetRequest(string uri, Options opt = null)
         {
             CheckWorkerInstance();
-            var worker = GetWorker();
+            var worker = Instance.GetWorker();
             return await worker.GetRequest(uri, opt);
         }
 
@@ -102,7 +109,7 @@ namespace Network
         static public async UniTask<string> PostRequest<T>(string uri, T body, Options opt = null)
         {
             CheckWorkerInstance();
-            var worker = GetWorker();
+            var worker = Instance.GetWorker();
             string json = JsonUtility.ToJson(body);
             return await worker.PostRequest(uri, json, opt);
         }
@@ -116,7 +123,7 @@ namespace Network
         static public async UniTask<string> PostRequest<T>(string uri, string body, Options opt = null)
         {
             CheckWorkerInstance();
-            var worker = GetWorker();
+            var worker = Instance.GetWorker();
             return await worker.PostRequest(uri, body, opt);
         }
 
@@ -130,14 +137,15 @@ namespace Network
         static public void GetRequest(string uri, GetData dlg, Options opt = null)
         {
             CheckWorkerInstance();
+            var request = Instance;
             UniTask.RunOnThreadPool(async() =>
             {
-                var worker = GetWorker();
+                var worker = request.GetWorker();
                 Debug.Log(uri);
                 string result = await worker.GetRequest(uri, opt);
                 UniTask.Post(() =>
                 {
-                    dlg?.Invoke(result);
+                    request.DeliverResult(dlg, result);
                 });
             }).Forget();
         }
@@ -152,14 +160,15 @@ namespace Network
         static public void PostRequest<T>(string uri, T body, GetData dlg, Options opt = null)
         {
             CheckWorkerInstance();
+            var request = Instance;
             UniTask.RunOnThreadPool(async () =>
             {
-                var worker = GetWorker();
+                var worker = request.GetWorker();
                 string json = JsonUtility.ToJson(body);
                 string result = await worker.PostRequest(uri, json, opt);
                 UniTask.Post(() =>
                 {
-                    dlg?.Invoke(result);
+                    request.DeliverResult(dlg, result);
                 });
             }).Forget();
         }
@@ -174,15 +183,25 @@ namespace Network
         static public void PostRequest<T>(string uri, string body, GetData dlg, Options opt = null)
         {
             CheckWorkerInstance();
+            var request = Instance;
             UniTask.RunOnThreadPool(async () =>
             {
-                var worker = GetWorker();
+                var worker = request.GetWorker();
                 string result = await worker.PostRequest(uri, body, opt);
                 UniTask.Post(() =>
                 {
-                    dlg?.Invoke(result);
+                    request.DeliverResult(dlg, result);
                 });
             }).Forget();
+        }
+
+        void DeliverResult(GetData callback, string result)
+        {
+#if UNITY_EDITOR
+            // 前回の再生で開始した通信の結果は、新しい再生へ渡さない。
+            if (!ReferenceEquals(this, Instance)) return;
+#endif
+            callback?.Invoke(result);
         }
     }
 }

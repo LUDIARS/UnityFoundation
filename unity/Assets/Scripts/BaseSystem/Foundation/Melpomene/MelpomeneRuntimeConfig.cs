@@ -116,6 +116,13 @@ namespace Foundation.Melpomene
 
         static MelpomeneRuntimeConfig _cached;
 
+#if UNITY_EDITOR
+        internal static void ResetPlayModeState()
+        {
+            _cached = null;
+        }
+#endif
+
         /// <summary>
         /// Resources から設定をロードする（キャッシュあり）。存在しなければ null を返す。
         /// </summary>

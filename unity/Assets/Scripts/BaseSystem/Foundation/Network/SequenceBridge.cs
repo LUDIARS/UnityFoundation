@@ -15,6 +15,13 @@ public class SequenceBridge
     static public SequenceBridge Instance => _instance;
     private SequenceBridge() { }
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _instance = new SequenceBridge();
+    }
+#endif
+
     //シーケンスデータ
     Dictionary<string, SequencePackage> _sequenceDeck = new Dictionary<string, SequencePackage>();
 

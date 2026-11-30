@@ -12,8 +12,9 @@ namespace Foundation.GLabHubEditor
     {
         static GLabHubEditorCredentialBridge()
         {
-            GLabHubCredentials.TokenProvider = () => GLabHubEditorPrefs.Token;
-            GLabHubCredentials.UrlProvider = () => GLabHubEditorPrefs.ResolveWebSocketUrl(out _)?.AbsoluteUri;
+            GLabHubCredentials.SetEditorProviders(
+                () => GLabHubEditorPrefs.Token,
+                () => GLabHubEditorPrefs.ResolveWebSocketUrl(out _)?.AbsoluteUri);
         }
     }
 }

@@ -15,6 +15,16 @@ public class SceneTransition : MonoBehaviour
 
     private static SceneTransition _instance;
 
+#if UNITY_EDITOR
+    private static int _playModeGeneration;
+
+    internal static void ResetPlayModeState()
+    {
+        _instance = null;
+        _playModeGeneration++;
+    }
+#endif
+
     /// <summary>
     /// シングルトンインスタンス
     /// </summary>
@@ -77,8 +87,18 @@ public class SceneTransition : MonoBehaviour
     {
         // Addressablesからプレファブを読み込む
         var handle = Addressables.LoadAssetAsync<GameObject>(PrefabAddress);
+#if UNITY_EDITOR
+        var generation = _playModeGeneration;
+#endif
         handle.Completed += (AsyncOperationHandle<GameObject> op) =>
         {
+#if UNITY_EDITOR
+            if (generation != _playModeGeneration)
+            {
+                Addressables.Release(op);
+                return;
+            }
+#endif
             if (op.Status == AsyncOperationStatus.Succeeded)
             {
                 var instance = Instantiate(op.Result);

@@ -30,6 +30,15 @@ public class GameReporter : MonoBehaviour
 
     private static GameReporter _instance;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        if (!ReferenceEquals(_instance, null))
+            Application.logMessageReceived -= _instance.OnLogMessageReceived;
+        _instance = null;
+    }
+#endif
+
     /// <summary>
     /// シングルトンインスタンス
     /// </summary>

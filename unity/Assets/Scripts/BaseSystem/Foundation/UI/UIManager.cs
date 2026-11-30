@@ -16,6 +16,13 @@ namespace UISystem
         //public static UIManager Instance => _instance;
         private UIManager() { }
 
+#if UNITY_EDITOR
+        internal static void ResetPlayModeState()
+        {
+            _instance = new UIManager();
+        }
+#endif
+
         RectTransform _root;
         UIView _current = null;
         Stack<UIView> _uiStack = new Stack<UIView>();

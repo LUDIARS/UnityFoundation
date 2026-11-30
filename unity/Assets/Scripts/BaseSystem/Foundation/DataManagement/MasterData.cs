@@ -24,6 +24,16 @@ namespace DataManagement
         delegate void LoadMasterDataCallback<T>(T data);
         static Dictionary<string, int> _versionInfos = null;
 
+#if UNITY_EDITOR
+        internal static void ResetPlayModeState()
+        {
+            _instance = new MasterData();
+            _versionInfos = null;
+            TextMaster = null;
+            EnemyMaster = null;
+        }
+#endif
+
 
         static public string GetFileName(string sheetName)
         {
@@ -41,6 +51,9 @@ namespace DataManagement
                 Debug.Log("StatusCheck Start.");
 
                 var data = await LocalData.LoadAsync<MasterDataVersion>("MasterVersions");
+#if UNITY_EDITOR
+                if (!ReferenceEquals(this, _instance)) return 0;
+#endif
                 if (data == null || data?.TimeStamp < DateTime.Now.Ticks - 86400)
                 {
                     _versionInfos = new Dictionary<string, int>();
@@ -51,8 +64,14 @@ namespace DataManagement
                 }
             }
 
+#if UNITY_EDITOR
+            if (!ReferenceEquals(this, _instance)) return 0;
+#endif
             await MasterDataLoad();
 
+#if UNITY_EDITOR
+            if (!ReferenceEquals(this, _instance)) return 0;
+#endif
             IsSetupComplete = true;
             Debug.Log("MasterData Load Done.");
             onLoadCallback?.Invoke();

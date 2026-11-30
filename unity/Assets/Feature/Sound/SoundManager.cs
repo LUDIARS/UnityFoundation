@@ -39,6 +39,13 @@ public class SoundManager : MonoBehaviour
 {
     private static SoundManager _instance;
 
+#if UNITY_EDITOR
+    internal static void ResetPlayModeState()
+    {
+        _instance = null;
+    }
+#endif
+
     public static SoundManager Instance
     {
         get
