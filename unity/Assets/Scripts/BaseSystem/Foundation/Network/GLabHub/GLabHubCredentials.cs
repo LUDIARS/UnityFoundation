@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 
 namespace Foundation.GLabHub
@@ -25,7 +25,9 @@ namespace Foundation.GLabHub
         public static Func<string> UrlProvider { get; set; }
 
 #if UNITY_EDITOR
+        [PlayMode.PlayModeResetIgnore("Editor 専用の資格情報の取得元")]
         static Func<string> _editorTokenProvider;
+        [PlayMode.PlayModeResetIgnore("Editor 専用の接続先の取得元")]
         static Func<string> _editorUrlProvider;
 
         public static void SetEditorProviders(Func<string> tokenProvider, Func<string> urlProvider)
@@ -35,6 +37,7 @@ namespace Foundation.GLabHub
             ResetPlayModeState();
         }
 
+        [global::Foundation.PlayMode.PlayModeReset(nameof(TokenProvider), nameof(UrlProvider))]
         internal static void ResetPlayModeState()
         {
             TokenProvider = _editorTokenProvider;

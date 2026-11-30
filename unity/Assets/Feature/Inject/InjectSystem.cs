@@ -9,6 +9,7 @@ public static class InjectSystem
     private static bool _isInitialized;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_paramInjectSettings), nameof(_isInitialized))]
     internal static void ResetPlayModeState()
     {
         _paramInjectSettings = null;

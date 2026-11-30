@@ -23,6 +23,7 @@ public class Quantizer
     private static Quantizer _instance;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         _instance = null;

@@ -38,6 +38,7 @@ namespace Network
         static WebRequest Instance = new WebRequest();
 
 #if UNITY_EDITOR
+        [global::Foundation.PlayMode.PlayModeReset(nameof(Instance))]
         internal static void ResetPlayModeState()
         {
             Instance = new WebRequest();

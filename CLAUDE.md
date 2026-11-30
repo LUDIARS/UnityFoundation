@@ -77,7 +77,7 @@ Unity製ゲーム開発フレームワーク（C# / Unity 6000.6.11f1）。シ�
 
 ## コードパターン
 
-- **シングルトン:** MasterData, CRIAudioManager, WebRequest
+- **シングルトン:** [シングルトンの作り方](spec/code/Singletons.md)。既存例は MasterData、CRIAudioManager、WebRequest。
 - **ワーカープール:** TaskRequestWorkerによる並行ネットワーク処理
 - **テンプレートメソッド:** GameExecuterBaseのライフサイクル
 - **Async/Await:** UniTaskによるノンブロッキング処理

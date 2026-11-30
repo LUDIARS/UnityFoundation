@@ -41,7 +41,7 @@ export function readPlayModeSetup() {
   };
   return {
     settings: readText("unity/ProjectSettings/EditorSettings.asset"),
-    coordinators: ["unity/Assets/Scripts/BaseSystem/FoundationPlayModeState.cs", "unity/Assets/Feature/FeaturePlayModeState.cs"].map(readText),
+    coordinator: readText("unity/Assets/Scripts/BaseSystem/FoundationPlayModeState.cs"),
     bootstrap: readText("unity/Assets/Scripts/BaseSystem/Foundation/Melpomene/MelpomeneRuntimeBootstrap.cs"),
     resetTargets: Object.entries(paths).map(([type, path]) => ({ type, source: readText(path) })),
   };

@@ -9,6 +9,7 @@ namespace Foundation.Melpomene
     /// </summary>
     public static class MelpomeneRuntimeBootstrap
     {
+        [global::Foundation.PlayMode.PlayModeResetIgnore("起動時にログ収集の再登録と一緒に初期化する")]
         static GameObject _instance;
 
 #if UNITY_EDITOR

@@ -114,6 +114,7 @@ namespace Foundation.Melpomene
             }
         }
 
+        [global::Foundation.PlayMode.PlayModeResetIgnore("ログ収集を開始する前にブートストラップから初期化する")]
         static MelpomeneRuntimeConfig _cached;
 
 #if UNITY_EDITOR

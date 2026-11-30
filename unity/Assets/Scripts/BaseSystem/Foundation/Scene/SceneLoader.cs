@@ -24,6 +24,7 @@ public class SceneLoader
     static SceneDependencies _sceneDependencies;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_sceneDependencies), nameof(_sceneDBCache))]
     internal static void ResetPlayModeState()
     {
         _sceneDependencies = null;

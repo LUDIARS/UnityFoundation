@@ -57,6 +57,7 @@ public class GameSettings
 #if UNITY_EDITOR
     public static Dictionary<string, SceneSetting> SceneTypeDic => _sceneTypeDic;
 
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_sceneTypeDic))]
     internal static void ResetPlayModeState()
     {
         _sceneTypeDic = CreateSceneSettings();

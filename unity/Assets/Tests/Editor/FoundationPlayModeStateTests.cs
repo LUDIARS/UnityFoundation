@@ -3,6 +3,7 @@ using System.Reflection;
 using DataManagement;
 using Foundation.GLabHub;
 using Foundation.Melpomene;
+using Foundation.PlayMode;
 using NUnit.Framework;
 
 namespace Foundation.Tests.Editor
@@ -12,8 +13,6 @@ namespace Foundation.Tests.Editor
         [Test]
         public void ResetClearsStateBetweenTwoPlaySessions()
         {
-            var reset = typeof(MasterData).Assembly.GetType("FoundationPlayModeState", true)
-                .GetMethod("Reset", BindingFlags.Static | BindingFlags.NonPublic);
             var tokenProvider = GLabHubCredentials.TokenProvider;
             var urlProvider = GLabHubCredentials.UrlProvider;
 
@@ -30,7 +29,7 @@ namespace Foundation.Tests.Editor
                     GLabHubCredentials.TokenProvider = overrideProvider;
                     GLabHubCredentials.UrlProvider = overrideProvider;
 
-                    reset.Invoke(null, null);
+                    FoundationPlayModeReset.Reset();
 
                     Assert.That(MasterData.Instance, Is.Not.SameAs(master));
                     Assert.That(SequenceBridge.Instance, Is.Not.SameAs(bridge));
@@ -42,7 +41,7 @@ namespace Foundation.Tests.Editor
             }
             finally
             {
-                reset.Invoke(null, null);
+                FoundationPlayModeReset.Reset();
                 GLabHubCredentials.TokenProvider = tokenProvider;
                 GLabHubCredentials.UrlProvider = urlProvider;
             }

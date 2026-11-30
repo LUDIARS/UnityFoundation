@@ -75,6 +75,24 @@
       "module": "script/contracts/unity-performance-4.contract.mjs",
       "mode": "enforce",
       "sample": 1
+    },
+    {
+      "id": "C-9",
+      "criterion": "C-9 readSingletonWiring(): 両シングルトンのリセット登録と MonoBehaviour の重複・終了時の保護に対応する EditMode テストの定義が揃う",
+      "symbol": "readSingletonWiring",
+      "file": "script/read-singleton-play-mode.mjs",
+      "module": "script/contracts/singleton-play-mode.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
+    },
+    {
+      "id": "C-10",
+      "criterion": "C-10 readStaticAuditWiring(): 可変 static の点検、警告のみで既定オンの設定、手順書と EditMode テストの定義が揃う",
+      "symbol": "readStaticAuditWiring",
+      "file": "script/read-singleton-play-mode.mjs",
+      "module": "script/contracts/play-mode-static-audit.contract.mjs",
+      "mode": "enforce",
+      "sample": 1
     }
   ]
 }

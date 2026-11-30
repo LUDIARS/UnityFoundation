@@ -5,6 +5,15 @@
   "description": "Foundation 2.0 の土台 (シーン・データ・UI・入出力・ネットワーク基盤・イベント・配布パッケージと文書)。",
   "membership": [
     {
+      "pathPattern": "(^|/)unity/Assets/Feature/"
+    },
+    {
+      "pathPattern": "(^|/)script/(read-singleton-play-mode\\.mjs|read-unity-performance-settings\\.mjs|contracts/(play-mode-static-audit|singleton-play-mode|unity-performance-2)\\.contract\\.mjs)$"
+    },
+    {
+      "pathPattern": "(^|/)(CLAUDE\\.md|augur\\.(contracts|inject)\\.json)$"
+    },
+    {
       "pathPattern": "(^|/)unity/Assets/Scripts/"
     },
     {

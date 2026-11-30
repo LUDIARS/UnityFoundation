@@ -10,6 +10,7 @@ public class CueOrchestrator
     private static CueOrchestrator _instance;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         _instance = null;

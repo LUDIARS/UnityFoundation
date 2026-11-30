@@ -12,6 +12,7 @@ public partial class Blackboard : MonoBehaviour
     private static Blackboard _instance;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         _instance = null;

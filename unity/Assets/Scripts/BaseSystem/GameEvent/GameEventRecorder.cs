@@ -14,6 +14,7 @@ public class GameEventRecorder
     private GameEventRecorder() { }
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         _instance = new GameEventRecorder();

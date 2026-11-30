@@ -25,6 +25,7 @@ namespace DataManagement
         static Dictionary<string, int> _versionInfos = null;
 
 #if UNITY_EDITOR
+        [global::Foundation.PlayMode.PlayModeReset(nameof(_instance), nameof(_versionInfos), nameof(TextMaster), nameof(EnemyMaster))]
         internal static void ResetPlayModeState()
         {
             _instance = new MasterData();

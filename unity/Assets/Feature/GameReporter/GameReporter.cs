@@ -31,6 +31,7 @@ public class GameReporter : MonoBehaviour
     private static GameReporter _instance;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         if (!ReferenceEquals(_instance, null))

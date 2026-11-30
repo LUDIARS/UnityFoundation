@@ -16,6 +16,7 @@ public class SequenceBridge
     private SequenceBridge() { }
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance))]
     internal static void ResetPlayModeState()
     {
         _instance = new SequenceBridge();

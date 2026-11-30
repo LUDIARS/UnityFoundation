@@ -1,24 +1,43 @@
 #if UNITY_EDITOR
-using DataManagement;
-using Foundation.GLabHub;
-using Network;
-using UISystem;
+using System.Reflection;
+using UnityEditor;
 using UnityEngine;
 
-// ドメインを再読み込みしない Editor の再生でも、前回の状態を引き継がない。
-internal static class FoundationPlayModeState
+namespace Foundation.PlayMode
 {
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    internal static void Reset()
+    internal static class FoundationPlayModeReset
     {
-        MasterData.ResetPlayModeState();
-        SequenceBridge.ResetPlayModeState();
-        WebRequest.ResetPlayModeState();
-        UIManager.ResetPlayModeState();
-        GameEventRecorder.ResetPlayModeState();
-        SceneLoader.ResetPlayModeState();
-        GameSettings.ResetPlayModeState();
-        GLabHubCredentials.ResetPlayModeState();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void Reset()
+        {
+            SingletonApplicationLifetime.Reset();
+            SingletonResetRegistry.ResetAll();
+
+            foreach (var method in TypeCache.GetMethodsWithAttribute<PlayModeResetAttribute>())
+            {
+                if (!IsResetMethod(method))
+                {
+                    Debug.LogWarning($"[Foundation] {method.DeclaringType?.FullName}.{method.Name} は再生時の初期化に使えません。引数なしの static void メソッドを指定してください。");
+                    continue;
+                }
+
+                try
+                {
+                    method.Invoke(null, null);
+                }
+                catch (TargetInvocationException exception)
+                {
+                    Debug.LogException(exception.InnerException ?? exception);
+                }
+            }
+        }
+
+        internal static bool IsResetMethod(MethodInfo method)
+        {
+            return method.IsStatic && !method.IsAbstract && !method.ContainsGenericParameters &&
+                   method.ReturnType == typeof(void) && method.GetParameters().Length == 0 &&
+                   !method.IsDefined(typeof(System.Runtime.CompilerServices.AsyncStateMachineAttribute), false);
+        }
     }
 }
 #endif

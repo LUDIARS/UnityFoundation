@@ -4,7 +4,8 @@
     "script/read-praeforma-package-pins.mjs",
     "script/read-google-drive-setup-images.test.mjs",
     "server/test/remote-access.test.ts",
-    "server/test/remote-spec.test.ts"
+    "server/test/remote-spec.test.ts",
+    "script/read-singleton-play-mode.mjs"
   ],
   "rules": {
     "contract-wrap": true

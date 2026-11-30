@@ -18,6 +18,7 @@ public class SceneTransition : MonoBehaviour
 #if UNITY_EDITOR
     private static int _playModeGeneration;
 
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_instance), nameof(_playModeGeneration))]
     internal static void ResetPlayModeState()
     {
         _instance = null;

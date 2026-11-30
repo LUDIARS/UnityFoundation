@@ -10,6 +10,7 @@ namespace Foundation.Melpomene
     public static class MelpomeneLogCollector
     {
         static readonly object Gate = new object();
+        [global::Foundation.PlayMode.PlayModeResetIgnore("ログ購読の解除と一緒に初期化する")]
         static MelpomeneLogBuffer _buffer;
 
         /// <summary>The shared buffer, or null when the collector is not installed.</summary>

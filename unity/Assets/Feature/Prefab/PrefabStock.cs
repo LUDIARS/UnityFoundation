@@ -25,6 +25,7 @@ public static class PrefabStock
     private static bool _isInitialized;
 
 #if UNITY_EDITOR
+    [global::Foundation.PlayMode.PlayModeReset(nameof(_objectPools), nameof(_poolRootObject), nameof(_isInitialized), nameof(_prefabDic))]
     internal static void ResetPlayModeState()
     {
         ClearAllPools();
