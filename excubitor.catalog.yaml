@@ -1,0 +1,18 @@
+services:
+  - code: unityfoundation-unity-editor
+    name: UnityFoundation Unity Editor
+    tier: local-app
+    project_code: Uf
+    component: unity-editor
+    repo: LUDIARS/UnityFoundation
+    runtime: node
+    start_script: ${ARS_ROOT}/UnityFoundation/tools/unity/Start-UnityFoundationEditor.cmd
+    cwd: ${ARS_ROOT}/UnityFoundation
+    autostart: false
+    restart_policy: no
+    env:
+      UNITYFOUNDATION_EXCUBITOR_EDITOR: "1"
+      UNITYFOUNDATION_CANONICAL_PROJECT: ${ARS_ROOT}/UnityFoundation
+    health:
+      type: process
+      interval_sec: 5

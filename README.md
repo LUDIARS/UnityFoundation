@@ -44,6 +44,10 @@ cd Foundation
 
 Unity Hub から `unity` フォルダを開きます。
 
+LUDIARS の手元環境では、Excubitor のサービス `unityfoundation-unity-editor` を起動すると、
+本体フォルダ (`${ARS_ROOT}/UnityFoundation`) の `unity` を Unity エディタで開きます
+(定義は `excubitor.catalog.yaml`、起動用スクリプトは `tools/unity/`。作業用の複製フォルダからは起動できません)。
+
 ### 3. CRI オーディオプラグインの取得
 
 ```bash
