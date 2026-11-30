@@ -1,8 +1,11 @@
 // Foundation Debug Panel — 制御 WS + WebRTC 受信 + Data Studio
 // 仕様: spec/code/Remote/protocol.md / data-studio.md
 
+import { setupSpecPanel } from "./spec-panel.js";
+
 const $ = (id) => document.getElementById(id);
 const V = 1;
+const specPanel = setupSpecPanel();
 
 // ---------------- 制御 WebSocket ----------------
 let ws = null;
@@ -24,6 +27,7 @@ function connect() {
   ws.onclose = () => {
     setDot("dot-ws", false);
     setDot("dot-unity", false);
+    specPanel.updateScene(null);
     setTimeout(connect, 1500);
   };
   ws.onmessage = (ev) => {
@@ -57,6 +61,10 @@ function logLine(level, message) {
 }
 
 on("welcome", (p) => { setDot("dot-unity", p.unityConnected); logLine("log", `接続: ${p.sessionId}`); });
+on("unity.status", (p) => {
+  setDot("dot-unity", p.connected);
+  specPanel.updateScene(null);
+});
 on("log", (p) => {
   logLine(p.level ?? "log", p.message ?? "");
   if (/Unity が接続/.test(p.message)) setDot("dot-unity", true);
@@ -68,6 +76,7 @@ on("telemetry", (p) => {
   $("m-scene").textContent = p.scene ?? "-";
   $("m-time").textContent = Math.round(p.time ?? 0);
   setDot("dot-unity", true);
+  specPanel.updateScene(p);
 });
 on("error", (p, env) => logLine("error", `error[${p.code}] ${p.message} ${env.id ?? ""}`));
 
@@ -276,4 +285,5 @@ $("btn-new-sheet").onclick = async () => {
 
 // ---------------- 起動 ----------------
 connect();
+void specPanel.init();
 reloadSheets().catch((e) => logLine("error", e.message));

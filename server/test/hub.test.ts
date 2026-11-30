@@ -69,9 +69,23 @@ describe("Hub", () => {
     const panel = new FakeConn("p");
     const unity = new FakeConn("u");
     hub.handleRaw(panel, msg("hello", { role: "panel" }));
-    hub.handleRaw(unity, msg("hello", { role: "unity" }));
-    hub.handleRaw(unity, msg("telemetry", { fps: 60, scene: "Main", memoryMB: 10, time: 1 }));
-    expect(panel.last()).toMatchObject({ type: "telemetry", payload: { fps: 60 } });
+    hub.handleRaw(unity, msg("hello", { role: "unity", name: "開発クライアント" }));
+    hub.handleRaw(unity, msg("telemetry", { fps: 60, scene: "Main", memoryMB: 10, time: 1, clientName: "別の名前" }));
+    expect(panel.last()).toMatchObject({ type: "telemetry", payload: { fps: 60, clientName: "開発クライアント" } });
+  });
+
+  it("Unity の交代後は古いシーンのテレメトリを中継しない", () => {
+    const hub = new Hub(new FakeRelay());
+    const panel = new FakeConn("p");
+    const first = new FakeConn("first");
+    const second = new FakeConn("second");
+    hub.handleRaw(panel, msg("hello", { role: "panel" }));
+    hub.handleRaw(first, msg("hello", { role: "unity" }));
+    hub.handleRaw(second, msg("hello", { role: "unity" }));
+    const count = panel.sent.length;
+    hub.handleRaw(first, msg("telemetry", { scene: "以前のシーン" }));
+    expect(panel.sent).toHaveLength(count);
+    expect(panel.sent.at(-2)).toMatchObject({ type: "unity.status", payload: { connected: true } });
   });
 
   it("rtc.* は relay へ委譲", () => {

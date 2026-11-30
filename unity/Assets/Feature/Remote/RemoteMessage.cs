@@ -134,8 +134,10 @@ public class TelemetryPayload
 {
     public float fps;
     public string scene;
+    public string sceneGuid;
     public float memoryMB;
     public long time;
+    public double gameTime;
 }
 
 [Serializable]

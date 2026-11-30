@@ -32,8 +32,14 @@ export interface CommandInfo {
 export interface Telemetry {
   fps: number;
   scene: string;
+  sceneGuid?: string;
   memoryMB: number;
+  /** Unix 時刻 (ミリ秒)。 */
   time: number;
+  /** Unity 起動からのゲーム内経過秒数。 */
+  gameTime?: number;
+  /** サーバーが hello の接続名で設定する。 */
+  clientName?: string;
 }
 
 export type LogLevel = "log" | "warning" | "error";
@@ -48,6 +54,7 @@ export type ErrorCode =
 export interface MessagePayloads {
   hello: { role: Role; name?: string };
   welcome: { sessionId: string; unityConnected: boolean };
+  "unity.status": { connected: boolean };
   "command.list.request": Record<string, never>;
   "command.list": { commands: CommandInfo[] };
   "command.invoke": { name: string; value?: boolean };

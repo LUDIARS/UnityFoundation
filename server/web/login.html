@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foundation Debug ログイン</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="foundation-form">
+  <header><h1>Foundation Debug</h1></header>
+  <main>
+    <section class="card">
+      <h2>パネルにログイン</h2>
+      <form id="login">
+        <label for="shared-key">共有キー</label>
+        <div class="row">
+          <input id="shared-key" class="ff grow" type="password" required />
+          <button>ログイン</button>
+        </div>
+        <p id="login-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script type="module">
+    const form = document.getElementById("login");
+    const key = document.getElementById("shared-key");
+    const status = document.getElementById("login-status");
+    const button = form.querySelector("button");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/panel/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ key: key.value }),
+        });
+        if (response.ok) {
+          key.value = "";
+          location.reload();
+          return;
+        }
+        status.textContent = response.status === 401 ? "共有キーが一致しません。" : "ログインできませんでした。";
+      } catch {
+        status.textContent = "サーバーに接続できませんでした。";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

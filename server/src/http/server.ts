@@ -15,6 +15,10 @@ import { handleMelpomeneReport } from "../melpomene/relay.js";
 import { makeGitHubIssueCreator } from "../melpomene/github.js";
 import { serveStatic } from "./static.js";
 import { WsConn } from "./wsConn.js";
+import { configurePraeforma, type PraeformaClient } from "../praeforma/client.js";
+import { allowsWebSocketOrigin, PanelAuth, usesHttps } from "./panelAuth.js";
+import { readPanelJson, sendPanelJson } from "./panelJson.js";
+import { handleSpecRoutes } from "./specRoutes.js";
 
 export interface RunningServer {
   server: http.Server;
@@ -36,6 +40,8 @@ async function readBody(req: http.IncomingMessage): Promise<unknown> {
 }
 
 export async function createServer(config: ServerConfig): Promise<RunningServer> {
+  const auth = new PanelAuth(config.sharedKey);
+  const pf = configurePraeforma(config.praeforma);
   const store = new SheetStore(config.dataDir);
   await store.init();
   const relay = new MediaRelay();
@@ -47,13 +53,17 @@ export async function createServer(config: ServerConfig): Promise<RunningServer>
   };
 
   const httpServer = http.createServer((req, res) => {
-    void handleHttp(req, res, config, store, notify);
+    void handleHttp(req, res, config, store, notify, auth, pf);
   });
 
   const wss = new WebSocketServer({ noServer: true });
   httpServer.on("upgrade", (req, socket, head) => {
     if (new URL(req.url ?? "/", "http://x").pathname !== "/ws") {
       socket.destroy();
+      return;
+    }
+    if (!auth.allows(req.headers) || !allowsWebSocketOrigin(req.headers.origin, req.headers.host)) {
+      socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
       return;
     }
     wss.handleUpgrade(req, socket, head, (ws) => {
@@ -85,9 +95,25 @@ async function handleHttp(
   config: ServerConfig,
   store: SheetStore,
   notify: (sheet: string) => void,
+  auth: PanelAuth,
+  pf: PraeformaClient | undefined,
 ): Promise<void> {
   const url = new URL(req.url ?? "/", "http://x");
   const method = req.method ?? "GET";
+
+  if (url.pathname === "/api/panel/login") {
+    if (method !== "POST") return sendPanelJson(res, 405, { error: "method_not_allowed" });
+    if (!allowsWebSocketOrigin(req.headers.origin, req.headers.host)) {
+      return sendPanelJson(res, 403, { error: "origin_rejected" });
+    }
+    const body = await readPanelJson(req, 4096) as { key?: unknown } | null;
+    if (!auth.acceptsKey(body?.key)) return sendPanelJson(res, 401, { error: "invalid_key" });
+    res.setHeader("set-cookie", auth.cookie(usesHttps(req)));
+    return sendPanelJson(res, 200, { ok: true });
+  }
+  if (url.pathname === "/api/spec" || url.pathname.startsWith("/api/spec/")) {
+    return handleSpecRoutes(req, res, url, auth, config.host, pf);
+  }
 
   // Melpomene リレー(トークンはサーバ側 env)。汎用 API ルータより先に処理する。
   if (url.pathname === "/api/melpomene/report") {
@@ -106,6 +132,12 @@ async function handleHttp(
   }
 
   if (url.pathname === "/api" || url.pathname.startsWith("/api/") || url.pathname === "/master") {
+    if (url.pathname !== "/master" && !auth.allows(req.headers)) {
+      return sendPanelJson(res, 401, { error: "login_required" });
+    }
+    if (auth.required && method !== "GET" && !allowsWebSocketOrigin(req.headers.origin, req.headers.host)) {
+      return sendPanelJson(res, 403, { error: "origin_rejected" });
+    }
     const apiReq: ApiRequest = {
       method,
       path: url.pathname,
@@ -121,5 +153,14 @@ async function handleHttp(
     }
   }
 
+  if (auth.required) {
+    res.setHeader("cache-control", "no-store");
+    if (!auth.allows(req.headers) && url.pathname !== "/style.css") {
+      if (method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
+        return serveStatic(config.webDir, "/login.html", res);
+      }
+      return sendPanelJson(res, 401, { error: "login_required" });
+    }
+  }
   await serveStatic(config.webDir, url.pathname, res);
 }

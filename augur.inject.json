@@ -2,7 +2,9 @@
   "service": "unityfoundation",
   "include": [
     "script/read-praeforma-package-pins.mjs",
-    "script/read-google-drive-setup-images.test.mjs"
+    "script/read-google-drive-setup-images.test.mjs",
+    "server/test/remote-access.test.ts",
+    "server/test/remote-spec.test.ts"
   ],
   "rules": {
     "contract-wrap": true

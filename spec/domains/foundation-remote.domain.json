@@ -1,0 +1,38 @@
+{
+  "presetRules": [],
+  "templateRules": [],
+  "name": "Foundation Remote",
+  "description": "ブラウザから Unity ゲームを遠隔デバッグする仕組み。Node の中継サーバ (WebSocket・WebRTC シグナリング・Data Studio・Melpomene 中継・Praeforma 仕様の中継とパネル認証)、Web パネル、Unity 側の Remote クライアント。",
+  "membership": [
+    {
+      "pathPattern": "(^|/)server/"
+    },
+    {
+      "pathPattern": "(^|/)unity/Assets/Feature/Remote/"
+    },
+    {
+      "pathPattern": "(^|/)spec/code/Remote/"
+    },
+    {
+      "pathPattern": "(^|/)spec/doc/foundation-remote-personal-setup[.]md$"
+    }
+  ],
+  "cardTemplate": "Summarise the \"Foundation Remote\" domain: ブラウザから Unity ゲームを見て操作し、仕様を確かめる遠隔デバッグ。",
+  "mechanics": [
+    "remote-relay",
+    "remote-webrtc-signaling",
+    "remote-panel-auth",
+    "remote-spec-panel",
+    "remote-scene-guid",
+    "remote-data-studio",
+    "remote-unity-client"
+  ],
+  "specRefs": [
+    "spec/code/Remote/RemoteDebug.md",
+    "spec/code/Remote/protocol.md",
+    "spec/code/Remote/unity-client.md",
+    "spec/code/Remote/data-studio.md",
+    "spec/doc/foundation-remote-personal-setup.md"
+  ],
+  "rationale": "Unity エディタを持たない人もブラウザだけでゲームを操作し、Praeforma の仕様と照らせるようにする。Praeforma の API 契約は Praeforma が持つ。"
+}

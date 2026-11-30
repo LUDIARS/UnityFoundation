@@ -41,6 +41,29 @@
     </section>
 
     <section class="card">
+      <h2>仕様パネル</h2>
+      <p id="spec-status" role="status">Praeforma の設定を確認中…</p>
+      <div id="spec-settings" hidden>
+        <button id="spec-refresh" class="ghost" disabled>仕様を再取得</button>
+        <div id="spec-content" class="spec-content" hidden>
+          <h3>現在のシーンの仕様</h3>
+          <div id="spec-list"></div>
+          <h3>プロジェクトの未体系化断片</h3>
+          <div id="spec-fragments"></div>
+          <button id="spec-more" class="ghost" hidden>さらに表示</button>
+        </div>
+        <form id="spec-form">
+          <label for="spec-memo">断片として送るメモ</label>
+          <textarea id="spec-memo" class="ff" rows="4" maxlength="16000" required></textarea>
+          <div class="row">
+            <button id="spec-send" disabled>断片を送信</button>
+            <span id="spec-send-status" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
       <h2>遠隔操作 — デバッグコマンド</h2>
       <div class="row">
         <button id="btn-refresh-cmd">コマンド一覧を取得</button>

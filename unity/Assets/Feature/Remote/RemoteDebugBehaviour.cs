@@ -27,6 +27,17 @@ public sealed class RemoteDebugBehaviour : MonoBehaviour
 #endif
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+    [Header("共有キーを設定したサーバーへの接続")]
+    [SerializeField] private bool _useSecureWebSocket;
+    [Tooltip("サーバーと同じ共有キーを指定します。設定したシーンは配布やコミットを避けてください。")]
+    [SerializeField] private string _sharedKey;
+    [SerializeField, HideInInspector] private RemoteSceneGuid[] _sceneGuids;
+
+#if UNITY_EDITOR
+    /// <summary>ビルドに含めるシーンのコピーに GUID 対応表を書き込む。</summary>
+    public void SetBuildSceneGuids(RemoteSceneGuid[] sceneGuids) => _sceneGuids = sceneGuids;
+#endif
+
     private RemoteDebugClient _client;
     private RemoteCommandBridge _commandBridge;
     private RemoteSceneBridge _sceneBridge;
@@ -64,10 +75,10 @@ public sealed class RemoteDebugBehaviour : MonoBehaviour
 
     private void Start()
     {
-        _client = new RemoteDebugClient(_host, _port, _clientName);
+        _client = new RemoteDebugClient(_host, _port, _clientName, _sharedKey, _useSecureWebSocket);
         _commandBridge = new RemoteCommandBridge(_client, _commands);
         _sceneBridge = new RemoteSceneBridge();
-        _telemetry = new RemoteTelemetry(_client, _telemetryIntervalSec);
+        _telemetry = new RemoteTelemetry(_client, _telemetryIntervalSec, _sceneGuids);
 
         _client.OnMessage += OnMessage;
         _client.OnConnectionChanged += connected =>

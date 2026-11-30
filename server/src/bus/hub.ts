@@ -69,8 +69,11 @@ export class Hub {
       this.toUnity(conn, env);
       return;
     }
-    if (conn.role === "unity" && UNITY_TO_PANEL.has(env.type)) {
-      this.toPanels(env);
+    if (conn === this.unity && UNITY_TO_PANEL.has(env.type)) {
+      const outgoing = env.type === "telemetry" && env.payload && typeof env.payload === "object"
+        ? { ...env, payload: { ...env.payload, clientName: conn.name } }
+        : env;
+      this.toPanels(outgoing);
       return;
     }
 
@@ -88,6 +91,10 @@ export class Hub {
   }
 
   private onHello(conn: ClientConn, env: Envelope): void {
+    if (conn.role !== null) {
+      send(conn, "error", { code: "bad_message", message: "hello は接続につき 1 回です" }, env.id);
+      return;
+    }
     const payload = (env.payload ?? {}) as { role?: Role; name?: string };
     const role = payload.role;
     if (role !== "unity" && role !== "panel") {
@@ -95,7 +102,7 @@ export class Hub {
       return;
     }
     conn.role = role;
-    conn.name = payload.name ?? role;
+    conn.name = typeof payload.name === "string" && payload.name.trim() ? payload.name.slice(0, 256) : role;
     if (role === "unity") {
       // 最新の Unity 接続を優先(古いものは切断)。
       if (this.unity && this.unity !== conn) this.unity.close();
@@ -121,6 +128,7 @@ export class Hub {
 
   private broadcastUnityStatus(connected: boolean): void {
     for (const p of this.panels) {
+      send(p, "unity.status", { connected });
       send(p, "log", {
         level: "log",
         message: connected ? "Unity が接続しました" : "Unity が切断しました",

@@ -24,6 +24,8 @@ public sealed class RemoteDebugClient : IDisposable
     private readonly string _host;
     private readonly int _port;
     private readonly string _clientName;
+    private readonly string _sharedKey;
+    private readonly bool _useSecureWebSocket;
 
     private ClientWebSocket _socket;
     private CancellationTokenSource _cts;
@@ -41,11 +43,14 @@ public sealed class RemoteDebugClient : IDisposable
 
     public bool IsConnected => _socket != null && _socket.State == WebSocketState.Open;
 
-    public RemoteDebugClient(string host, int port, string clientName = "unity")
+    public RemoteDebugClient(string host, int port, string clientName = "unity",
+        string sharedKey = null, bool useSecureWebSocket = false)
     {
         _host = host;
         _port = port;
         _clientName = clientName;
+        _sharedKey = sharedKey;
+        _useSecureWebSocket = useSecureWebSocket;
     }
 
     /// <summary>
@@ -90,18 +95,22 @@ public sealed class RemoteDebugClient : IDisposable
     {
         int backoffMs = 500;
         const int maxBackoffMs = 10000;
-        var uri = new Uri($"ws://{_host}:{_port}/ws");
+        var uri = new UriBuilder(_useSecureWebSocket ? "wss" : "ws", _host, _port, "/ws").Uri;
 
         while (!token.IsCancellationRequested)
         {
             try
             {
                 _socket = new ClientWebSocket();
+                if (!string.IsNullOrEmpty(_sharedKey))
+                {
+                    _socket.Options.SetRequestHeader("Authorization", "Bearer " + _sharedKey);
+                }
                 await _socket.ConnectAsync(uri, token);
 
                 // 接続直後に hello を送る。
-                SendImmediate(RemoteMessage.Build(RemoteMessageType.Hello,
-                    new HelloPayload { role = "unity", name = _clientName }), token).Forget();
+                await SendImmediate(RemoteMessage.Build(RemoteMessageType.Hello,
+                    new HelloPayload { role = "unity", name = _clientName }), token);
 
                 await UniTask.SwitchToMainThread();
                 OnConnectionChanged?.Invoke(true);
@@ -119,7 +128,7 @@ public sealed class RemoteDebugClient : IDisposable
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[Remote] connect/loop error: {e.Message}");
+                Debug.LogWarning($"[Remote] 接続エラー: {e.GetType().Name}");
             }
             finally
             {

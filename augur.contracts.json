@@ -21,6 +21,24 @@
       "module": "script/contracts/test/google-drive-setup-images.contract.mjs",
       "mode": "enforce",
       "sample": 1
+    },
+    {
+      "id": "C-3",
+      "criterion": "C-3 observeRemoteAccess(): パネルと Unity の共有キー認証が有効で、非ループバック待ち受けのキー未設定時には仕様 API を拒否する",
+      "symbol": "observeRemoteAccess",
+      "file": "server/test/remote-access.test.ts",
+      "module": "script/contracts/test/remote-access.contract.ts",
+      "mode": "observe",
+      "sample": 1
+    },
+    {
+      "id": "C-4",
+      "criterion": "C-4 observePraeformaRelay(): シーン GUID で仕様を取得し、同じ送信 ID と対象情報で断片を再送できる",
+      "symbol": "observePraeformaRelay",
+      "file": "server/test/remote-spec.test.ts",
+      "module": "script/contracts/test/remote-spec.contract.ts",
+      "mode": "observe",
+      "sample": 1
     }
   ]
 }
