@@ -17,6 +17,9 @@
       "pathPattern": "(^|/)unity/Assets/Scripts/"
     },
     {
+      "pathPattern": "(^|/)unity/Assets/Scenes/"
+    },
+    {
       "pathPattern": "(^|/)unity/Assets/Tests/"
     },
     {

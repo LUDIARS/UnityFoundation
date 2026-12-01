@@ -16,3 +16,23 @@ services:
     health:
       type: process
       interval_sec: 5
+
+  - code: unityfoundation-remote-server
+    name: UnityFoundation Remote Server
+    tier: personal
+    project_code: Uf
+    component: remote-debug-server
+    port: 8797
+    repo: LUDIARS/UnityFoundation
+    runtime: node
+    cwd: ${ARS_ROOT}/UnityFoundation/server
+    command: npm run start
+    autostart: false
+    restart_policy: no
+    env:
+      # 自分の PC の中だけで待ち受ける。8787 は Concordia が使うため 8797。
+      FOUNDATION_DEBUG_HOST: 127.0.0.1
+      FOUNDATION_DEBUG_PORT: "8797"
+    health:
+      type: tcp
+      interval_sec: 30

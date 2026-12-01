@@ -24,6 +24,10 @@
 
 ## 手順 2. 確認用サーバを起動する
 
+LUDIARS の手元環境では、Excubitor のサービス `unityfoundation-remote-server` を起動すれば、
+次の 1〜2 は不要です (`127.0.0.1:8797` で待ち受けます)。Unity 側は `GameLauncher` シーンに
+`RemoteDebug` (`RemoteDebugBehaviour`、接続先 `127.0.0.1:8797`) を置いてあるので、そのシーンから再生すればつながります。
+
 1. ターミナル (PowerShell) で UnityFoundation の `server` フォルダへ移動し、初回だけ部品を入れます。
 
    ```powershell
