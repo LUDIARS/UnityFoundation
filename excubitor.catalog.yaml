@@ -33,6 +33,10 @@ services:
       # 自分の PC の中だけで待ち受ける。8787 は Concordia が使うため 8797。
       FOUNDATION_DEBUG_HOST: 127.0.0.1
       FOUNDATION_DEBUG_PORT: "8797"
+      # 仕様パネル: 同じ PC の個人用 Praeforma (Excubitor の praeforma、8889) を読む。
+      # 個人用 Praeforma は鍵を確かめないため、鍵は置かない。
+      FOUNDATION_DEBUG_PF_BASE_URL: http://127.0.0.1:8889
+      FOUNDATION_DEBUG_PF_PROJECT_ID: 01M3FVMGFYA946VCSMPKNHP1C4
     health:
       type: tcp
       interval_sec: 30

@@ -15,11 +15,12 @@ export class PraeformaError extends Error {
   }
 }
 
-/** 認証情報を設定済みの Pf プロジェクトにだけ送る。 */
+/** 設定済みの Pf プロジェクトにだけ送る。 */
 export class PraeformaClient {
   constructor(
     private readonly projectUrl: string,
-    private readonly token: string,
+    /** 未指定なら Authorization を付けない (自分の PC の個人用 Praeforma だけ)。 */
+    private readonly token: string | undefined,
     private readonly request: typeof fetch = fetch,
   ) {}
 
@@ -38,7 +39,7 @@ export class PraeformaClient {
 
   private async send(path: string, init?: RequestInit): Promise<unknown> {
     const headers = new Headers(init?.headers);
-    headers.set("authorization", "Bearer " + this.token);
+    if (this.token) headers.set("authorization", "Bearer " + this.token);
     headers.set("accept", "application/json");
     const response = await this.request(this.projectUrl + path, {
       ...init,
@@ -54,8 +55,14 @@ export class PraeformaClient {
   }
 }
 
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/**
+ * 接続先とプロジェクト ID がそろえば Pf クライアントを作る。
+ * 鍵を省けるのは、鍵を確かめない個人用 Praeforma が自分の PC (loopback) にあるときだけ。
+ */
 export function configurePraeforma(config?: PraeformaConfig): PraeformaClient | undefined {
-  if (!config?.baseUrl?.trim() || !config.projectId?.trim() || !config.token?.trim()) return undefined;
+  if (!config?.baseUrl?.trim() || !config.projectId?.trim()) return undefined;
   let url: URL;
   try {
     url = new URL(config.baseUrl);
@@ -69,5 +76,7 @@ export function configurePraeforma(config?: PraeformaConfig): PraeformaClient | 
     throw new Error("FOUNDATION_DEBUG_PF_PROJECT_ID が不正です");
   }
   const projectUrl = url.href.replace(/\/+$/, "") + "/api/projects/" + config.projectId;
-  return new PraeformaClient(projectUrl, config.token.trim());
+  const token = config.token?.trim() || undefined;
+  if (!token && !LOOPBACK_HOSTS.has(url.hostname)) return undefined;
+  return new PraeformaClient(projectUrl, token);
 }

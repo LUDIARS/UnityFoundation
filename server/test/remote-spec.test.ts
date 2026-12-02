@@ -48,6 +48,18 @@ it("未設定では Pf クライアントを作らず、不正な設定を拒否
   expect(() => configurePraeforma({ baseUrl: "file:///test", projectId: "sample", token })).toThrow();
 });
 
+it("鍵なしでつなぐのは自分の PC の Praeforma だけで、そのときは Authorization を送らない", async () => {
+  expect(configurePraeforma({ baseUrl: "https://pf.example.test", projectId: "sample" })).toBeUndefined();
+  expect(configurePraeforma({ baseUrl: "http://127.0.0.1:8889", projectId: "sample" })).toBeInstanceOf(PraeformaClient);
+  const headers: Headers[] = [];
+  const pf = new PraeformaClient("http://127.0.0.1:8889/api/projects/sample", undefined, async (_url, init) => {
+    headers.push(new Headers(init?.headers));
+    return new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+  });
+  await pf.readScene(randomBytes(16).toString("hex"), 0);
+  expect(headers.map((h) => h.has("authorization"))).toEqual([false]);
+});
+
 it("空のメモ、未登録の GUID、不正な送信 ID を受け付けない", () => {
   const input = {
     sourceEventId: randomUUID(), scene: "街", sceneGuid: randomBytes(16).toString("hex"),

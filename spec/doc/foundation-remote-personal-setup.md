@@ -79,6 +79,10 @@ LUDIARS の手元環境では、Excubitor のサービス `unityfoundation-remot
 | `FOUNDATION_DEBUG_PF_PROJECT_ID` | Praeforma で仕様を管理しているプロジェクトの ID |
 | `FOUNDATION_DEBUG_PF_TOKEN` | そのプロジェクトの仕様を読み、断片を登録できる Praeforma の PASETO トークン |
 
+同じ PC で個人用の Praeforma を動かしている場合 (接続先が `127.0.0.1` か `localhost`) は、
+トークンを省けます。個人用の Praeforma はトークンを確かめないためです。
+Excubitor の `unityfoundation-remote-server` は、この形で UnityFoundation のプロジェクトにつながります。
+
 PowerShell に `$env:変数名 = "<値>"` の形で設定します。トークンは確認用サーバーだけに設定してください。
 パスワードと同じように扱い、スクリプトやリポジトリに保存しないでください。
 
