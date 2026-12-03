@@ -32,6 +32,9 @@
    `behaviour.SetCommands(prompt.Commands)` を呼ぶ。
 4. 映像も送る場合: Scripting Define に `FOUNDATION_REMOTE_WEBRTC` を追加 + capture camera を指定。
 
+`Shared Key` 欄に値があればその値を使う。空欄で接続先がループバック IP アドレスの場合は、
+`Start()` で Unity プロセスの環境変数 `FOUNDATION_DEBUG_SHARED_KEY` を読む。
+
 リリースビルド (`UNITY_EDITOR` でも `DEVELOPMENT_BUILD` でもない) では全機能が
 コンパイル除外され、空 MonoBehaviour として無害に残る。
 

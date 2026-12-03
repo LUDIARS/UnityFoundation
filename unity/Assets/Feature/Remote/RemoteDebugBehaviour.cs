@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
 
 // NOTE: namespaceはつけないこと (Feature層規約)。
@@ -27,9 +28,12 @@ public sealed class RemoteDebugBehaviour : MonoBehaviour
 #endif
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private const string SharedKeyEnvVar = "FOUNDATION_DEBUG_SHARED_KEY";
+
     [Header("共有キーを設定したサーバーへの接続")]
     [SerializeField] private bool _useSecureWebSocket;
-    [Tooltip("サーバーと同じ共有キーを指定します。設定したシーンは配布やコミットを避けてください。")]
+    [Tooltip("サーバーと同じ共有キーを指定します。設定したシーンは配布やコミットを避けてください。" +
+             "空欄で接続先がループバック IP アドレスなら環境変数 FOUNDATION_DEBUG_SHARED_KEY を使います。")]
     [SerializeField] private string _sharedKey;
     [SerializeField, HideInInspector] private RemoteSceneGuid[] _sceneGuids;
 
@@ -75,7 +79,13 @@ public sealed class RemoteDebugBehaviour : MonoBehaviour
 
     private void Start()
     {
-        _client = new RemoteDebugClient(_host, _port, _clientName, _sharedKey, _useSecureWebSocket);
+        var sharedKey = _sharedKey;
+        // プロセスから受け取った共有キーの送信先を、この PC 内に限定する。
+        if (string.IsNullOrEmpty(sharedKey) && IPAddress.TryParse(_host, out var address) && IPAddress.IsLoopback(address))
+        {
+            sharedKey = System.Environment.GetEnvironmentVariable(SharedKeyEnvVar);
+        }
+        _client = new RemoteDebugClient(_host, _port, _clientName, sharedKey, _useSecureWebSocket);
         _commandBridge = new RemoteCommandBridge(_client, _commands);
         _sceneBridge = new RemoteSceneBridge();
         _telemetry = new RemoteTelemetry(_client, _telemetryIntervalSec, _sceneGuids);
